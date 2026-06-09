@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish Course — Kelly</title>
+<style>
+:root{
+  --red:#c0392b;--yellow:#f39c12;--green:#27ae60;--blue:#2980b9;
+  --purple:#8e44ad;--teal:#16a085;--orange:#e67e22;--navy:#1a252f;
+  --bg:#f4f6f8;--card:#ffffff;--text:#2c3e50;--muted:#7f8c8d;
+  --border:#e0e0e0;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── Header ── */
+header{background:linear-gradient(135deg,#1a252f 0%,#2c3e50 100%);color:white;padding:16px 28px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+header .logo{font-size:1.8rem}
+header h1{font-size:1.15rem;font-weight:700;line-height:1.2}
+header p{font-size:.78rem;opacity:.7;margin-top:1px}
+.nav-tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-tab{background:rgba(255,255,255,.12);border:none;color:white;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;transition:background .2s}
+.nav-tab:hover{background:rgba(255,255,255,.25)}
+.nav-tab.active{background:var(--yellow);color:var(--navy)}
+a.back-home{color:rgba(255,255,255,.7);font-size:.82rem;text-decoration:none;margin-right:8px}
+a.back-home:hover{color:white}
+
+/* ── Shared ── */
+.view{display:none;max-width:860px;margin:0 auto;padding:28px 18px}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.card+.card{margin-top:16px}
+.page-title{font-size:1.4rem;font-weight:800;margin-bottom:4px}
+.page-sub{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:20px 0 10px}
+
+/* ── Buttons ── */
+.btn{padding:10px 20px;border-radius:9px;border:none;cursor:pointer;font-size:.9rem;font-weight:600;transition:opacity .15s,transform .1s}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:white}
+.btn-success{background:var(--green);color:white}
+.btn-warn{background:var(--orange);color:white}
+.btn-ghost{background:#ecf0f1;color:var(--text)}
+.btn-sm{padding:6px 14px;font-size:.82rem;border-radius:7px}
+.btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+
+/* ── Home ── */
+.hero{background:linear-gradient(135deg,#1a252f,#2c3e50);color:white;border-radius:var(--radius);padding:36px 32px;margin-bottom:24px}
+.hero h2{font-size:1.7rem;font-weight:800;margin-bottom:8px}
+.hero p{opacity:.85;line-height:1.6;max-width:560px;margin-bottom:20px}
+.promise-box{background:rgba(241,196,15,.15);border:1px solid rgba(241,196,15,.4);border-radius:8px;padding:14px 18px;font-size:.92rem;margin-bottom:20px}
+.promise-box strong{color:var(--yellow)}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
+.module-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.module-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.module-card .color-bar{height:3px;border-radius:3px 3px 0 0;position:absolute;top:0;left:0;right:0}
+.module-card h4{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.module-card p{font-size:.78rem;color:var(--muted)}
+.module-card .count{font-size:.75rem;color:var(--muted);margin-top:8px}
+.prog-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:8px}
+.prog-fill{height:100%;border-radius:3px;transition:width .4s}
+
+/* ── Dashboard ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+.stat-box .num{font-size:2rem;font-weight:800;line-height:1}
+.stat-box .lbl{font-size:.78rem;color:var(--muted);margin-top:4px}
+.lesson-list-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s}
+.lesson-list-item:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.lesson-list-item .lli-num{font-size:1.4rem;font-weight:800;color:var(--border);min-width:36px}
+.lesson-list-item.done .lli-num{color:var(--green)}
+.lesson-list-item.active .lli-num{color:var(--blue)}
+.lesson-list-item .lli-info{flex:1}
+.lesson-list-item .lli-title{font-weight:700;font-size:.95rem}
+.lesson-list-item .lli-meta{font-size:.78rem;color:var(--muted);margin-top:2px}
+.lesson-list-item .lli-status{font-size:.8rem;padding:3px 10px;border-radius:20px;font-weight:600}
+.badge-done{background:#eafaf1;color:var(--green)}
+.badge-next{background:#ebf5fb;color:var(--blue)}
+.badge-lock{background:#f8f9fa;color:var(--muted)}
+.mod-header{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.mod-header h3{font-size:1rem;font-weight:700}
+.mod-dot{width:12px;height:12px;border-radius:50%}
+
+/* ── Lesson view ── */
+.lesson-header{margin-bottom:22px}
+.lesson-header .lh-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lesson-header .lesson-num{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.lesson-header h2{font-size:1.3rem;font-weight:800}
+.goal-box{background:#f0f7ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.9rem;margin-bottom:20px}
+.goal-box strong{color:var(--blue)}
+.new-words-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.word-pill{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:.82rem}
+.word-pill strong{color:var(--blue)}
+
+/* ── Step cards ── */
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.step-card.explain{border-left:4px solid var(--teal)}
+.step-card.prompt{border-left:4px solid var(--yellow)}
+.step-card.practice{border-left:4px solid var(--purple)}
+.step-card.cognate{border-left:4px solid var(--orange)}
+.step-card.recall{border-left:4px solid var(--green)}
+.step-type{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.step-card.explain .step-type{color:var(--teal)}
+.step-card.prompt .step-type{color:var(--orange)}
+.step-card.practice .step-type{color:var(--purple)}
+.step-card.cognate .step-type{color:var(--orange)}
+.step-card.recall .step-type{color:var(--green)}
+.step-card p{font-size:.93rem;line-height:1.6}
+.en-prompt{font-size:1.05rem;font-weight:600;color:var(--text);margin:10px 0 4px}
+.reveal-box{background:#f8f9fa;border:1px dashed var(--border);border-radius:8px;padding:14px 16px;margin-top:10px;display:none}
+.reveal-box.shown{display:block}
+.es-answer{font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.explain-text{font-size:.85rem;color:var(--muted);line-height:1.5}
+.practice-input{width:100%;border:2px solid var(--border);border-radius:8px;padding:9px 12px;font-size:.95rem;outline:none;transition:border-color .2s;margin-top:10px}
+.practice-input:focus{border-color:var(--blue)}
+.practice-input.correct{border-color:var(--green);background:#eafaf1}
+.practice-input.wrong{border-color:var(--red);background:#fdf2f2}
+.feedback-box{margin-top:10px;padding:12px 14px;border-radius:8px;font-size:.88rem;display:none}
+.feedback-box.shown{display:block}
+.feedback-box.good{background:#eafaf1;border:1px solid #a9dfbf;color:#1e8449}
+.feedback-box.bad{background:#fdf2f2;border:1px solid #f1948a;color:#922b21}
+.hint-text{font-size:.82rem;color:var(--muted);margin-top:6px;font-style:italic}
+.cognate-box{background:#fff9f0;border:1px solid #fdebd0;border-radius:8px;padding:14px;margin-top:10px}
+.cognate-pair{display:flex;gap:12px;align-items:center;font-size:.95rem;margin-bottom:6px}
+.cognate-pair .arrow{color:var(--muted)}
+.cognate-rule{font-size:.82rem;color:var(--muted);font-style:italic}
+
+/* ── Mini-test ── */
+.mini-test{background:var(--card);border:2px solid var(--blue);border-radius:var(--radius);padding:22px;margin-top:24px}
+.mini-test h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.mini-test .mt-sub{font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.mt-q{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.mt-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.mt-q-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.mt-q-text{font-size:.95rem;margin-bottom:8px}
+.mt-input{width:100%;border:2px solid var(--border);border-radius:8px;padding:8px 12px;font-size:.93rem;outline:none}
+.mt-input:focus{border-color:var(--blue)}
+.mt-input.correct{border-color:var(--green);background:#eafaf1}
+.mt-input.wrong{border-color:var(--red);background:#fdf2f2}
+.mt-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mt-opt{padding:7px 14px;border:2px solid var(--border);border-radius:8px;cursor:pointer;font-size:.88rem;transition:all .15s}
+.mt-opt:hover{border-color:var(--blue)}
+.mt-opt.selected{border-color:var(--blue);background:#ebf5fb}
+.mt-opt.correct{border-color:var(--green);background:#eafaf1}
+.mt-opt.wrong{border-color:var(--red);background:#fdf2f2}
+.mt-feedback{font-size:.82rem;margin-top:6px;display:none}
+.mt-feedback.shown{display:block}
+.mt-score{text-align:center;padding:20px;display:none}
+.mt-score.shown{display:block}
+.mt-score .big{font-size:2.5rem;font-weight:800}
+.mt-score .msg{color:var(--muted);margin-top:4px}
+
+/* ── Lesson summary ── */
+.summary-box{background:linear-gradient(135deg,#1a252f,#2c3e50);color:white;border-radius:var(--radius);padding:24px;margin-top:20px}
+.summary-box h3{font-size:1rem;font-weight:700;margin-bottom:12px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.can-say-list{list-style:none}
+.can-say-list li{padding:5px 0;font-size:.92rem;display:flex;gap:8px}
+.can-say-list li::before{content:"✓";color:var(--yellow)}
+
+/* ── Cumulative test ── */
+.cum-test-banner{background:linear-gradient(135deg,var(--red),#922b21);color:white;border-radius:var(--radius);padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.cum-test-banner .ct-icon{font-size:2.2rem}
+.cum-test-banner h3{font-weight:700;font-size:1.05rem}
+.cum-test-banner p{font-size:.85rem;opacity:.85;margin-top:2px}
+
+/* ── Word bank ── */
+.wb-search{width:100%;border:2px solid var(--border);border-radius:9px;padding:10px 14px;font-size:.95rem;outline:none;margin-bottom:18px}
+.wb-search:focus{border-color:var(--blue)}
+.wb-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.wb-filter{padding:5px 12px;border:1.5px solid var(--border);border-radius:20px;font-size:.8rem;cursor:pointer;transition:all .15s}
+.wb-filter.active{background:var(--blue);color:white;border-color:var(--blue)}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px}
+.word-card .wc-top{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.word-card .wc-es{font-size:1.1rem;font-weight:700}
+.word-card .wc-en{color:var(--muted);font-size:.9rem}
+.word-card .wc-pron{color:var(--teal);font-size:.82rem;font-style:italic}
+.word-card .wc-lesson{font-size:.75rem;background:#ebf5fb;color:var(--blue);padding:2px 8px;border-radius:20px;margin-left:auto}
+.word-card .wc-example{font-size:.87rem;color:var(--muted);margin-top:6px;border-top:1px solid var(--border);padding-top:6px}
+.word-card .wc-notes{font-size:.82rem;color:var(--orange);margin-top:4px;font-style:italic}
+
+/* ── Pattern bank ── */
+.pattern-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;overflow:hidden;position:relative}
+.pattern-card .pc-bar{height:3px;position:absolute;top:0;left:0;right:0;background:var(--blue)}
+.pattern-card .pc-name{font-weight:700;font-size:.95rem;margin-bottom:4px}
+.pattern-card .pc-struct{font-size:.92rem;background:#f8f9fa;border-radius:6px;padding:8px 12px;margin:8px 0;font-family:monospace;color:var(--blue)}
+.pattern-card .pc-explain{font-size:.87rem;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.pattern-card .pc-examples{font-size:.87rem}
+.pattern-card .pc-ex-item{padding:4px 0;display:flex;gap:8px}
+.pattern-card .pc-es{font-weight:600}
+.pattern-card .pc-en{color:var(--muted)}
+.pattern-card .pc-mistake{background:#fff5f5;border-left:3px solid var(--red);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.83rem;color:#7b241c;margin-top:10px}
+
+/* ── Review ── */
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:center}
+.review-card .rc-prompt{font-size:1.2rem;font-weight:700;margin:14px 0}
+.review-card .rc-answer{background:#f8f9fa;border-radius:8px;padding:14px;margin:14px 0;display:none}
+.review-card .rc-answer.shown{display:block}
+.review-rating{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.rr-btn{padding:10px 22px;border-radius:9px;border:none;cursor:pointer;font-size:.9rem;font-weight:700}
+.rr-easy{background:#eafaf1;color:var(--green)}
+.rr-hard{background:#fdf2f2;color:var(--red)}
+.rr-ok{background:#fef9e7;color:var(--orange)}
+
+/* ── Progress bar ── */
+.lesson-progress{height:4px;background:var(--border);border-radius:2px;margin-bottom:20px}
+.lesson-progress-fill{height:100%;background:var(--blue);border-radius:2px;transition:width .3s}
+
+/* ── Responsive ── */
+@media(max-width:540px){
+  header{padding:12px 14px;flex-wrap:wrap}
+  .nav-tabs{order:3;width:100%;margin-left:0}
+  .nav-tab{flex:1;text-align:center;font-size:.75rem}
+  .view{padding:16px 12px}
+  .hero{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🇪🇸</span>
+  <div>
+    <h1>Spanish — Build &amp; Speak</h1>
+    <p>Michel Thomas-inspired · Latin American Spanish</p>
+  </div>
+  <div class="nav-tabs">
+    <a class="back-home" href="index.html">← Tests</a>
+    <button class="nav-tab active" onclick="nav('home')">Home</button>
+    <button class="nav-tab" onclick="nav('dashboard')">Course</button>
+    <button class="nav-tab" onclick="nav('wordbank')">Words</button>
+    <button class="nav-tab" onclick="nav('patterns')">Patterns</button>
+    <button class="nav-tab" onclick="nav('review')">Review</button>
+  </div>
+</header>
+
+<div id="home-view" class="view active"></div>
+<div id="dashboard-view" class="view"></div>
+<div id="lesson-view" class="view"></div>
+<div id="wordbank-view" class="view"></div>
+<div id="patterns-view" class="view"></div>
+<div id="review-view" class="view"></div>
+
+<script>
+
+// ═══════════════════════════════════════════════════════════════
+// COURSE DATA
+// ═══════════════════════════════════════════════════════════════
+
+const MODULES = [
+  {id:1, title:"Building Your First Sentences", color:"#2980b9", lessons:[1,2,3,4]},
+  {id:2, title:"Useful Connectors", color:"#27ae60", lessons:[5,6,7]},
+  {id:3, title:"People & Pronouns", color:"#8e44ad", lessons:[8,9,10]},
+  {id:4, title:"Present Tense Sentences", color:"#e67e22", lessons:[11,12,13]},
+  {id:5, title:"Asking Questions", color:"#16a085", lessons:[14,15,16]},
+  {id:6, title:"Travel & Everyday Life", color:"#c0392b", lessons:[17,18,19,20]},
+  {id:7, title:"Past & Future Basics", color:"#1a252f", lessons:[21,22,23,24,25]},
+  {id:8, title:"Conversation Builder", color:"#6c3483", lessons:[26,27,28,29,30]},
+];
+
+const WORDS = [
+  // Lesson 1
+  {es:"quiero", en:"I want", pron:"key-AIR-oh", lesson:1, example:"Quiero café.", notes:"From the verb 'querer.' Quiero already means 'I want' — no separate 'yo' needed."},
+  {es:"café", en:"coffee", pron:"kah-FEH", lesson:1, example:"Quiero café.", notes:"Same word as English. Note the accent on the é."},
+  {es:"agua", en:"water", pron:"AH-gwah", lesson:1, example:"Quiero agua.", notes:"Think 'aqua.' Agua is feminine but uses 'el' when the next word starts with a stressed 'a' sound."},
+  {es:"comer", en:"to eat", pron:"koh-MARE", lesson:1, example:"Quiero comer.", notes:"A basic -ER verb. In the infinitive form after quiero — never changes."},
+  {es:"ir", en:"to go", pron:"EAR", lesson:1, example:"Quiero ir.", notes:"One of the most useful verbs. Very short — just two letters!"},
+  {es:"hablar", en:"to speak / to talk", pron:"ah-BLAR", lesson:1, example:"Quiero hablar español.", notes:"A regular -AR verb. Hablar español = to speak Spanish."},
+  {es:"español", en:"Spanish", pron:"ess-pan-YOL", lesson:1, example:"Quiero hablar español.", notes:"Also means 'Spaniard.' With a capital E when referring to the nationality."},
+  {es:"tomar", en:"to drink / to take", pron:"toh-MAR", lesson:1, example:"Quiero tomar agua.", notes:"In Latin America, tomar is commonly used for drinking. More neutral than 'beber.'"},
+  {es:"más", en:"more", pron:"MAHS", lesson:1, example:"Quiero más café.", notes:"The accent on the á distinguishes it from 'mas' (but)."},
+  {es:"no", en:"no / not", pron:"NOH", lesson:1, example:"No quiero café.", notes:"Place 'no' directly before the verb to make a sentence negative."},
+  // Lesson 2
+  {es:"necesito", en:"I need", pron:"neh-seh-SEE-toh", lesson:2, example:"Necesito ayuda.", notes:"Think of 'necessary' in English — same Latin root."},
+  {es:"ayuda", en:"help", pron:"ah-YOO-dah", lesson:2, example:"Necesito ayuda.", notes:"Also the command form of 'ayudar' (to help). ¡Ayuda! = Help!"},
+  {es:"un taxi", en:"a taxi", pron:"oon TAHK-see", lesson:2, example:"Necesito un taxi.", notes:"'Un' = a/an for masculine nouns. Taxi is the same word!"},
+  {es:"dinero", en:"money", pron:"dee-NARE-oh", lesson:2, example:"Necesito dinero.", notes:"Think of 'diner' — a place where you spend money."},
+  {es:"tiempo", en:"time / weather", pron:"tee-EM-poh", lesson:2, example:"Necesito tiempo.", notes:"Context decides: 'Necesito tiempo' = I need time. '¿Qué tiempo hace?' = What's the weather like?"},
+  {es:"descansar", en:"to rest", pron:"dess-kahn-SAR", lesson:2, example:"Necesito descansar.", notes:"Regular -AR verb. Des- prefix often means 'un-' (like English)."},
+  {es:"llamar", en:"to call", pron:"yah-MAR", lesson:2, example:"Necesito llamar.", notes:"The double-l in Latin American Spanish sounds like a 'y.' Llamar also means 'to name.'"},
+  {es:"un médico", en:"a doctor", pron:"oon MEH-dee-koh", lesson:2, example:"Necesito un médico.", notes:"Médico looks like 'medical.' Una médica = a female doctor."},
+  {es:"y", en:"and", pron:"EE", lesson:2, example:"Quiero café y agua.", notes:"The letter 'y' on its own means 'and' — pronounced like the English letter 'e.'"},
+  // Lesson 3
+  {es:"puedo", en:"I can / I am able to", pron:"PWEH-doh", lesson:3, example:"Puedo hablar español.", notes:"From 'poder.' Like 'I can' — always followed by an infinitive."},
+  {es:"entender", en:"to understand", pron:"en-ten-DARE", lesson:3, example:"Puedo entender.", notes:"Think of 'to comprehend.' Related to English 'to intend.'"},
+  {es:"esperar", en:"to wait / to hope", pron:"ess-peh-RAR", lesson:3, example:"Puedo esperar.", notes:"Context decides meaning. Esperar = to wait (for something) or to hope."},
+  {es:"hoy", en:"today", pron:"OY", lesson:3, example:"Puedo ir hoy.", notes:"Very short word. Place it at the end of the sentence."},
+  {es:"mañana", en:"tomorrow / morning", pron:"mahn-YAH-nah", lesson:3, example:"Puedo ir mañana.", notes:"Context decides: 'mañana' alone = tomorrow. 'la mañana' = the morning."},
+  {es:"pero", en:"but", pron:"PEH-roh", lesson:3, example:"Quiero ir pero no puedo.", notes:"Simple connector. 'I want to go but I can't.'"},
+  // Lesson 4
+  {es:"no puedo", en:"I can't / I am not able to", pron:"noh PWEH-doh", lesson:4, example:"No puedo ir hoy.", notes:"Simply put 'no' before the verb. Pattern: No + [verb]."},
+  {es:"tampoco", en:"neither / not either", pron:"tahm-POH-koh", lesson:4, example:"No quiero ir y tampoco puedo.", notes:"Use tampoco instead of 'también' in negative sentences."},
+  {es:"ahora", en:"now", pron:"ah-OH-rah", lesson:4, example:"No puedo hablar ahora.", notes:"Use at the end of a sentence: 'No puedo hablar ahora.'"},
+  {es:"aquí", en:"here", pron:"ah-KEY", lesson:4, example:"Puedo comer aquí.", notes:"Accent on the í. ¿Hay un restaurante aquí? = Is there a restaurant here?"},
+  // Lesson 5
+  {es:"tengo", en:"I have", pron:"TEN-goh", lesson:5, example:"Tengo tiempo.", notes:"From 'tener.' Tengo already means 'I have.' Also used for age: Tengo 30 años."},
+  {es:"hambre", en:"hunger", pron:"AHM-breh", lesson:5, example:"Tengo hambre.", notes:"'I have hunger' = I'm hungry. Spanish uses tener for physical states."},
+  {es:"sed", en:"thirst", pron:"SEDD", lesson:5, example:"Tengo sed.", notes:"'I have thirst' = I'm thirsty. Short word — just one syllable."},
+  {es:"razón", en:"reason / rightness", pron:"rah-SOHN", lesson:5, example:"Tienes razón.", notes:"'You have reason' = You're right. Tener razón = to be right."},
+  {es:"prisa", en:"hurry / rush", pron:"PREE-sah", lesson:5, example:"Tengo prisa.", notes:"'I have hurry' = I'm in a hurry."},
+  {es:"frío", en:"cold", pron:"FREE-oh", lesson:5, example:"Tengo frío.", notes:"'I have cold' = I'm cold. El frío = the cold (noun)."},
+  {es:"calor", en:"heat / warmth", pron:"kah-LOR", lesson:5, example:"Tengo calor.", notes:"'I have heat' = I'm hot. Not 'estoy caliente' — that has a different meaning!"},
+  {es:"años", en:"years", pron:"AHN-yohs", lesson:5, example:"Tengo 30 años.", notes:"Used for age. The tilde (ñ) sounds like the 'ny' in 'canyon.'"},
+  // Lesson 6
+  {es:"voy", en:"I go / I am going", pron:"BOY", lesson:6, example:"Voy al hotel.", notes:"From 'ir' (to go). Sounds exactly like 'voy' — one of the most irregular verbs."},
+  {es:"voy a", en:"I am going to", pron:"BOY ah", lesson:6, example:"Voy a comer.", notes:"Voy a + infinitive = near future. Incredibly useful pattern."},
+  {es:"al", en:"to the (masculine)", pron:"AHL", lesson:6, example:"Voy al restaurante.", notes:"'Al' = a + el (contracted). Always al before masculine nouns. 'A la' before feminine."},
+  {es:"el hotel", en:"the hotel", pron:"el oh-TEL", lesson:6, example:"Voy al hotel.", notes:"Same word as English. El is the masculine article."},
+  {es:"el restaurante", en:"the restaurant", pron:"el ress-tow-RAHN-teh", lesson:6, example:"Voy al restaurante.", notes:"Think of the English word. A cognate!"},
+  {es:"el aeropuerto", en:"the airport", pron:"el ah-eh-roh-PWAIR-toh", lesson:6, example:"Voy al aeropuerto.", notes:"Aero (air) + puerto (port). You can work it out from English!"},
+  {es:"a", en:"to / at", pron:"AH", lesson:6, example:"Voy a Costa Rica.", notes:"Used for direction/destination. Also used before people: 'Quiero ver a mi amiga.'"},
+  // Lesson 7
+  {es:"estoy", en:"I am (temporary/location)", pron:"ess-TOY", lesson:7, example:"Estoy bien.", notes:"From 'estar.' Use for states that can change, or where you are."},
+  {es:"soy", en:"I am (identity/permanent)", pron:"SOY", lesson:7, example:"Soy australiana.", notes:"From 'ser.' Use for identity, origin, profession, permanent traits."},
+  {es:"bien", en:"well / fine / good", pron:"bee-EN", lesson:7, example:"Estoy bien.", notes:"¿Cómo estás? — Bien, gracias. Very useful in greetings."},
+  {es:"mal", en:"bad / badly", pron:"MAHL", lesson:7, example:"Estoy mal.", notes:"Estoy mal = I'm not well / I feel bad. No estoy mal = I'm not bad."},
+  {es:"cansado/a", en:"tired", pron:"kahn-SAH-doh/dah", lesson:7, example:"Estoy cansado.", notes:"-o for men, -a for women. Estoy cansada = I (woman) am tired."},
+  {es:"de", en:"from / of", pron:"DEH", lesson:7, example:"Soy de Australia.", notes:"Soy de + country = I'm from [country]. Very useful for introductions."},
+  {es:"listo/a", en:"ready / clever", pron:"LEES-toh/tah", lesson:7, example:"Estoy listo.", notes:"Context decides: Estoy listo = I'm ready. Es muy listo = He's very clever."},
+  // Lesson 8
+  {es:"hay", en:"there is / there are", pron:"AYE", lesson:8, example:"Hay un restaurante aquí.", notes:"One word for both 'there is' and 'there are.' ¿Hay...? = Is there...? / Are there...?"},
+  {es:"un", en:"a / one (masculine)", pron:"OON", lesson:8, example:"Hay un taxi.", notes:"Un before masculine nouns. Una before feminine nouns."},
+  {es:"una", en:"a / one (feminine)", pron:"OO-nah", lesson:8, example:"Hay una farmacia.", notes:"Una before feminine nouns. Farmacia = pharmacy."},
+  {es:"no hay", en:"there isn't / there aren't", pron:"noh AYE", lesson:8, example:"No hay tiempo.", notes:"Simply put 'no' before hay. No hay problema = No problem!"},
+  {es:"mucho/a", en:"a lot / much", pron:"MOO-choh/chah", lesson:8, example:"Hay mucha gente.", notes:"Mucho before masculine, mucha before feminine: mucho tiempo / mucha ayuda."},
+  {es:"cerca", en:"near / nearby", pron:"SAIR-kah", lesson:8, example:"Hay un hotel cerca.", notes:"¿Hay un hotel cerca? = Is there a hotel nearby? Cerca de = near (to)."},
+  // Lesson 9
+  {es:"¿qué?", en:"what?", pron:"KEH", lesson:9, example:"¿Qué quieres?", notes:"Always written with an accent in questions. ¿Qué es esto? = What is this?"},
+  {es:"¿dónde?", en:"where?", pron:"DOHN-deh", lesson:9, example:"¿Dónde está?", notes:"Accent on the ó. ¿Dónde está el hotel? = Where is the hotel?"},
+  {es:"¿cuándo?", en:"when?", pron:"KWAHN-doh", lesson:9, example:"¿Cuándo puedo ir?", notes:"Accent on the á. ¿Cuándo sale el bus? = When does the bus leave?"},
+  {es:"¿cómo?", en:"how?", pron:"KOH-moh", lesson:9, example:"¿Cómo estás?", notes:"¿Cómo te llamas? = What's your name? (literally: How do you call yourself?)"},
+  {es:"¿cuánto/a?", en:"how much?", pron:"KWAHN-toh/tah", lesson:9, example:"¿Cuánto cuesta?", notes:"¿Cuánto cuesta? = How much does it cost? Cuántos/cuántas for 'how many.'"},
+  // Lesson 10
+  {es:"querer", en:"to want", pron:"keh-RARE", lesson:10, example:"Yo quiero, tú quieres.", notes:"The infinitive form of quiero. Use after other verbs: necesito querer... (rare) or when referring to the verb itself."},
+  {es:"poder", en:"to be able to / can", pron:"poh-DARE", lesson:10, example:"Yo puedo, tú puedes.", notes:"The infinitive of puedo. Used in full conjugation: yo puedo, tú puedes, él puede."},
+  {es:"necesitar", en:"to need", pron:"neh-seh-see-TAR", lesson:10, example:"Yo necesito, tú necesitas.", notes:"Regular -AR verb. The infinitive of necesito."},
+  {es:"tener", en:"to have", pron:"teh-NARE", lesson:10, example:"Yo tengo, tú tienes.", notes:"Irregular. yo tengo — the 'go' ending in yo is a common pattern."},
+];
+
+const PATTERNS = [
+  {id:1, name:"I want + noun", structure:"quiero + [noun]", explain:"Use quiero followed directly by a noun — no 'a' or 'to' needed.", examples:[{es:"Quiero café.",en:"I want coffee."},{es:"Quiero agua.",en:"I want water."},{es:"Quiero más tiempo.",en:"I want more time."}], mistake:"Don't add 'un/una' unless you mean 'a specific one': Quiero café (coffee in general) vs. Quiero un café (one coffee).", lesson:1},
+  {id:2, name:"I want to + verb", structure:"quiero + [infinitive]", explain:"After quiero, the next verb stays in its basic (-ar/-er/-ir) form. No 'a' between them.", examples:[{es:"Quiero comer.",en:"I want to eat."},{es:"Quiero ir.",en:"I want to go."},{es:"Quiero hablar español.",en:"I want to speak Spanish."}], mistake:"Common error: 'Quiero a comer' — remove the 'a.' It's simply quiero + infinitive.", lesson:1},
+  {id:3, name:"I need + noun / verb", structure:"necesito + [noun] or [infinitive]", explain:"Necesito works exactly like quiero. Noun after it = I need [thing]. Infinitive after it = I need to [do something].", examples:[{es:"Necesito ayuda.",en:"I need help."},{es:"Necesito un taxi.",en:"I need a taxi."},{es:"Necesito descansar.",en:"I need to rest."}], mistake:"Same pattern as quiero — no 'a' before an infinitive.", lesson:2},
+  {id:4, name:"I can + verb", structure:"puedo + [infinitive]", explain:"Puedo means 'I can' or 'I am able to.' Always followed by an infinitive.", examples:[{es:"Puedo hablar español.",en:"I can speak Spanish."},{es:"Puedo ir mañana.",en:"I can go tomorrow."},{es:"Puedo entender.",en:"I can understand."}], mistake:"'Puedo' alone is not a complete thought — it needs an infinitive: Puedo ir, not just Puedo.", lesson:3},
+  {id:5, name:"No + verb (negative)", structure:"no + [verb phrase]", explain:"To make any sentence negative, put 'no' directly before the verb. Nothing else changes.", examples:[{es:"No quiero café.",en:"I don't want coffee."},{es:"No puedo ir hoy.",en:"I can't go today."},{es:"No necesito ayuda.",en:"I don't need help."}], mistake:"Don't put 'no' at the end or after the noun. Always directly before the verb.", lesson:4},
+  {id:6, name:"I have + noun (tener)", structure:"tengo + [noun]", explain:"Tengo means 'I have.' Used for possession but also for physical states in Spanish (hunger, thirst, age, etc.).", examples:[{es:"Tengo hambre.",en:"I'm hungry. (lit: I have hunger)"},{es:"Tengo tiempo.",en:"I have time."},{es:"Tengo 30 años.",en:"I'm 30 years old."}], mistake:"Don't say 'Estoy hambr(i)ento' for hungry in everyday speech — 'Tengo hambre' is the natural way.", lesson:5},
+  {id:7, name:"I'm going to + verb", structure:"voy a + [infinitive]", explain:"'Voy a' + infinitive = near future. Use it to say what you are going to do. It's the easiest way to talk about the future.", examples:[{es:"Voy a comer.",en:"I'm going to eat."},{es:"Voy a hablar con ella.",en:"I'm going to talk with her."},{es:"No voy a ir.",en:"I'm not going to go."}], mistake:"The 'a' is required here — unlike after quiero and necesito. It's part of the structure.", lesson:6},
+  {id:8, name:"I am (estoy) — temporary states", structure:"estoy + [adjective/location]", explain:"Estoy comes from 'estar' and is used for states that can change: feelings, health, location. If it can change, use estoy.", examples:[{es:"Estoy bien.",en:"I'm fine."},{es:"Estoy cansado.",en:"I'm tired."},{es:"Estoy en el hotel.",en:"I'm in the hotel."}], mistake:"Don't use estoy for permanent identity. Not 'Estoy australiana' — use soy.", lesson:7},
+  {id:9, name:"I am (soy) — identity", structure:"soy + [identity/origin]", explain:"Soy comes from 'ser' and is used for who you are: nationality, profession, personality. If it's a core identity, use soy.", examples:[{es:"Soy australiana.",en:"I'm Australian."},{es:"Soy de Brisbane.",en:"I'm from Brisbane."},{es:"Soy estudiante.",en:"I'm a student."}], mistake:"Don't use soy for feelings or location. Not 'Soy cansada' — use estoy.", lesson:7},
+  {id:10, name:"There is / There are — hay", structure:"hay + [noun]", explain:"'Hay' is one word that means both 'there is' and 'there are.' It never changes. ¿Hay...? = Is there...? / Are there...?", examples:[{es:"Hay un taxi afuera.",en:"There's a taxi outside."},{es:"¿Hay un hotel cerca?",en:"Is there a hotel nearby?"},{es:"No hay tiempo.",en:"There's no time."}], mistake:"Hay never changes — don't say 'Están hay' or 'Es hay.' Just 'hay' for everything.", lesson:8},
+  {id:11, name:"Questions with ¿Qué?", structure:"¿Qué + [verb]...?", explain:"¿Qué? means 'what?' Put it at the start of the sentence, then the verb. The structure is similar to English.", examples:[{es:"¿Qué quieres?",en:"What do you want?"},{es:"¿Qué necesitas?",en:"What do you need?"},{es:"¿Qué hay aquí?",en:"What is here?"}], mistake:"Don't forget the accent: qué (question word) vs. que (connector, meaning 'that').", lesson:9},
+  {id:12, name:"Questions with ¿Dónde?", structure:"¿Dónde + [estar/hay]...?", explain:"¿Dónde? = Where? Use with estar (location) or hay (existence). Very useful for getting directions.", examples:[{es:"¿Dónde está el hotel?",en:"Where is the hotel?"},{es:"¿Dónde hay un restaurante?",en:"Where is there a restaurant?"},{es:"¿Dónde puedo comer?",en:"Where can I eat?"}], mistake:"For location, use está (not es). Not '¿Dónde es el hotel?' — use ¿Dónde está?", lesson:9},
+];
+
+
+const LESSONS = [
+{id:1,module:1,title:"I Want — Quiero",goal:"By the end of this lesson you will be able to say what you want — both things and actions — in Spanish.",
+ words:["quiero","café","agua","comer","ir","hablar","español","tomar","más","no"],
+ patternIds:[1,2],
+ steps:[
+  {type:"explain",html:"<p>Welcome. Your first word is the most useful word in Spanish.</p><p style='font-size:1.1rem;font-weight:700;margin-top:10px'>The word for <strong>I want</strong> is: <span style='color:#2980b9;font-size:1.3rem'>quiero</span></p><p style='color:#7f8c8d;font-style:italic;margin-top:4px'>Say it: <strong>key-AIR-oh</strong></p><p style='margin-top:10px'>Notice: <em>quiero</em> already means <em>I want</em>. You don't need to add 'yo' (I). The ending <em>-o</em> tells you it's 'I.'</p>"},
+  {type:"prompt",en:"I want coffee.",es:"Quiero café.",explanation:"Quiero = I want. Café is almost the same word as in English — note the accent on the é."},
+  {type:"prompt",en:"I want water.",es:"Quiero agua.",explanation:"Agua = water. Think of 'aqua' — same Latin root."},
+  {type:"explain",html:"<p>Now here's the key insight.</p><p style='margin-top:8px'>If you want to say <strong>I want to DO something</strong>, the second verb stays in its <strong>basic form</strong> (called the infinitive — the -ar, -er, -ir form). You don't change it. And there's <strong>no 'a'</strong> between them.</p><p style='background:#f0f7ff;border-radius:8px;padding:10px 14px;margin-top:10px;font-weight:600'>quiero + [verb in basic form]</p>"},
+  {type:"prompt",en:"I want to eat.",es:"Quiero comer.",explanation:"Comer = to eat (basic form, ends in -er). No 'a' between quiero and comer."},
+  {type:"prompt",en:"I want to go.",es:"Quiero ir.",explanation:"Ir = to go. Just two letters. One of the most important verbs in Spanish."},
+  {type:"prompt",en:"I want to speak Spanish.",es:"Quiero hablar español.",explanation:"Hablar = to speak (ends in -ar). Español = Spanish. You now have a three-word sentence."},
+  {type:"prompt",en:"I want to drink coffee.",es:"Quiero tomar café.",explanation:"In Latin America, 'tomar' (to take) is used for drinking. Think: 'I want to take a coffee.'"},
+  {type:"cognate",word:"café",rule:"Many Spanish words ending in an accented vowel came from French and are the same in English.",pairs:[["café","café"],["menú","menu"],["champú","shampoo (champu)"]]},
+  {type:"explain",html:"<p>To say <strong>I don't want</strong>, simply put <strong>no</strong> before quiero. Nothing else changes.</p><p style='background:#fff5f5;border-radius:8px;padding:10px 14px;margin-top:10px;font-weight:600'>no + quiero = I don't want</p>"},
+  {type:"prompt",en:"I don't want coffee.",es:"No quiero café.",explanation:"No before the verb = negative. That's the whole rule."},
+  {type:"prompt",en:"I don't want to go.",es:"No quiero ir.",explanation:"The same pattern: no + quiero + infinitive."},
+  {type:"prompt",en:"I want more coffee.",es:"Quiero más café.",explanation:"Más = more. Place it before the noun."},
+  {type:"practice",prompt:"I want to speak.",answer:"quiero hablar",alt:["quiero hablar"],hint:"quiero + basic form of 'to speak'"},
+  {type:"practice",prompt:"I don't want water.",answer:"no quiero agua",alt:[],hint:"no + quiero + the word for water"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I want coffee.",answer:"quiero café",alt:[]},
+  {type:"translate",q:"I want to go.",answer:"quiero ir",alt:[]},
+  {type:"translate",q:"I want to eat.",answer:"quiero comer",alt:[]},
+  {type:"translate",q:"I don't want water.",answer:"no quiero agua",alt:[]},
+  {type:"fix",q:"Quiero a comer.",answer:"Quiero comer.",explanation:"Remove the 'a.' After quiero, the next verb goes straight in: quiero + comer."},
+  {type:"translate",q:"I want to speak Spanish.",answer:"quiero hablar español",alt:[]},
+  {type:"translate",q:"I want more coffee.",answer:"quiero más café",alt:[]},
+  {type:"translate",q:"I don't want to go.",answer:"no quiero ir",alt:[]},
+ ],
+ canSay:["Quiero café. (I want coffee.)","Quiero ir. (I want to go.)","Quiero hablar español. (I want to speak Spanish.)","No quiero ir. (I don't want to go.)","Quiero más agua. (I want more water.)"]},
+
+{id:2,module:1,title:"I Need — Necesito",goal:"Say what you need — things and actions — and combine it with what you learned in Lesson 1.",
+ words:["necesito","ayuda","un taxi","dinero","tiempo","descansar","llamar","un médico","y"],
+ patternIds:[3],
+ steps:[
+  {type:"explain",html:"<p>Your new word is <strong>necesito</strong> — <em>I need</em>.</p><p style='color:#7f8c8d;font-style:italic;margin-top:6px'>Say it: <strong>neh-seh-SEE-toh</strong></p><p style='margin-top:10px'>Before you hear it — does the English word <em>necessary</em> come to mind? That's no coincidence. They share the same Latin root. You already half-knew this word.</p>"},
+  {type:"prompt",en:"I need help.",es:"Necesito ayuda.",explanation:"Ayuda = help. You'll hear '¡Ayuda!' shouted in emergencies — it's also the command form."},
+  {type:"prompt",en:"I need a taxi.",es:"Necesito un taxi.",explanation:"Un = a (for masculine nouns). Taxi is the same word in both languages!"},
+  {type:"cognate",word:"necesito",rule:"English words ending in '-ary' often come from the same Latin roots as Spanish words ending in '-ario' or '-ario/a.'",pairs:[["necessary","necesario"],["vocabulary","vocabulario"],["dictionary","diccionario"]]},
+  {type:"prompt",en:"I need money.",es:"Necesito dinero.",explanation:"Dinero = money. Think of a 'diner' — somewhere you spend money!"},
+  {type:"prompt",en:"I need time.",es:"Necesito tiempo.",explanation:"Tiempo = time. It also means 'weather' — context decides which. Here, clearly time."},
+  {type:"explain",html:"<p>Just like <em>quiero</em>, after <em>necesito</em> the next verb stays in its <strong>basic form</strong>. The pattern is identical.</p><p style='background:#f0f7ff;border-radius:8px;padding:10px 14px;margin-top:10px;font-weight:600'>necesito + [verb in basic form]</p>"},
+  {type:"prompt",en:"I need to rest.",es:"Necesito descansar.",explanation:"Descansar = to rest. A regular -AR verb. The basic form ends in -ar."},
+  {type:"prompt",en:"I need to call.",es:"Necesito llamar.",explanation:"Llamar = to call / to phone. In Latin America, the 'll' sounds like an English 'y.'"},
+  {type:"prompt",en:"I need a doctor.",es:"Necesito un médico.",explanation:"Médico = doctor — looks just like 'medical.' Una médica = a female doctor."},
+  {type:"recall",prompt:"Remember Lesson 1. Now combine: 'I want coffee and I need water.'",es:"Quiero café y agua.",explanation:"Y = and. Pronounced like the English letter 'e.' You've combined two lessons in one sentence."},
+  {type:"prompt",en:"I want to eat and I need time.",es:"Quiero comer y necesito tiempo.",explanation:"Two complete thoughts joined by 'y.' Notice both verbs (quiero, necesito) take the same position."},
+  {type:"prompt",en:"I don't need help.",es:"No necesito ayuda.",explanation:"Same rule: no + verb = negative. Works for every verb you'll learn."},
+  {type:"practice",prompt:"I need to rest.",answer:"necesito descansar",alt:[],hint:"necesito + basic form of 'to rest'"},
+  {type:"practice",prompt:"I need a doctor.",answer:"necesito un médico",alt:["necesito un medico"],hint:"necesito + un + the word that looks like 'medical'"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I need help.",answer:"necesito ayuda",alt:[]},
+  {type:"translate",q:"I need a taxi.",answer:"necesito un taxi",alt:[]},
+  {type:"translate",q:"I need to rest.",answer:"necesito descansar",alt:[]},
+  {type:"translate",q:"I want coffee and I need water.",answer:"quiero café y necesito agua",alt:["quiero café y agua","quiero cafe y necesito agua"]},
+  {type:"translate",q:"I don't need money.",answer:"no necesito dinero",alt:[]},
+  {type:"fix",q:"Necesito a llamar.",answer:"Necesito llamar.",explanation:"No 'a' between necesito and the infinitive. The pattern: necesito + llamar."},
+  {type:"translate",q:"I need time.",answer:"necesito tiempo",alt:[]},
+  {type:"translate",q:"I need a doctor.",answer:"necesito un médico",alt:["necesito un medico"]},
+ ],
+ canSay:["Necesito ayuda. (I need help.)","Necesito un taxi. (I need a taxi.)","Necesito descansar. (I need to rest.)","No necesito dinero. (I don't need money.)","Quiero comer y necesito agua. (I want to eat and I need water.)"]},
+
+{id:3,module:1,title:"I Can — Puedo",goal:"Say what you can and can't do, and build longer sentences by combining all three key verbs.",
+ words:["puedo","entender","esperar","hoy","mañana","pero"],
+ patternIds:[4,5],
+ steps:[
+  {type:"explain",html:"<p>Your third key verb: <strong>puedo</strong> — <em>I can / I am able to</em>.</p><p style='color:#7f8c8d;font-style:italic;margin-top:6px'>Say it: <strong>PWEH-doh</strong></p><p style='margin-top:10px'>Think of the English word <em>power</em> or <em>possible</em> — they share the same Latin root. You have the power — <em>puedo</em>.</p>"},
+  {type:"prompt",en:"I can speak Spanish.",es:"Puedo hablar español.",explanation:"Hablar = to speak (from Lesson 1). Puedo + infinitive — same pattern as quiero and necesito."},
+  {type:"prompt",en:"I can understand.",es:"Puedo entender.",explanation:"Entender = to understand. Think of 'to intend' or 'extend' — same Latin root."},
+  {type:"prompt",en:"I can wait.",es:"Puedo esperar.",explanation:"Esperar = to wait. It also means 'to hope.' Context decides. Here, clearly 'to wait.'"},
+  {type:"prompt",en:"I can go today.",es:"Puedo ir hoy.",explanation:"Hoy = today. Place it at the end. Very short word — just three letters."},
+  {type:"prompt",en:"I can go tomorrow.",es:"Puedo ir mañana.",explanation:"Mañana = tomorrow (or morning). The ñ sounds like 'ny' in 'canyon.' Man-YAH-nah."},
+  {type:"recall",prompt:"You know quiero, necesito, and puedo. Build: 'I want to go but I can't go today.'",es:"Quiero ir pero no puedo ir hoy.",explanation:"Pero = but. 'No puedo' = I can't. You've built a complex sentence from what you know."},
+  {type:"prompt",en:"I want to eat but I can't.",es:"Quiero comer pero no puedo.",explanation:"Notice: 'no puedo' alone at the end is fine — you don't need to repeat 'comer.'"},
+  {type:"prompt",en:"I can go tomorrow but I need to call.",es:"Puedo ir mañana pero necesito llamar.",explanation:"'Pero' joins two complete thoughts. Each has its own verb pattern."},
+  {type:"prompt",en:"I can understand but I can't speak.",es:"Puedo entender pero no puedo hablar.",explanation:"A contrast using pero. Natural, useful sentence."},
+  {type:"practice",prompt:"I can go today.",answer:"puedo ir hoy",alt:[],hint:"puedo + basic form of 'to go' + today"},
+  {type:"practice",prompt:"I want to go but I can't.",answer:"quiero ir pero no puedo",alt:[],hint:"quiero + ir + pero + no + puedo"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I can go tomorrow.",answer:"puedo ir mañana",alt:[]},
+  {type:"translate",q:"I can understand.",answer:"puedo entender",alt:[]},
+  {type:"translate",q:"I want to eat but I can't.",answer:"quiero comer pero no puedo",alt:[]},
+  {type:"translate",q:"I can't wait today.",answer:"no puedo esperar hoy",alt:[]},
+  {type:"fix",q:"Quiero ir pero yo no puedo ir.",answer:"Quiero ir pero no puedo ir.",explanation:"Drop the 'yo' — it's not needed. 'No puedo ir' already means 'I can't go.'"},
+  {type:"translate",q:"I can speak but I can't understand.",answer:"puedo hablar pero no puedo entender",alt:[]},
+  {type:"translate",q:"I need to rest today.",answer:"necesito descansar hoy",alt:[]},
+  {type:"translate",q:"I can go but I need time.",answer:"puedo ir pero necesito tiempo",alt:[]},
+ ],
+ canSay:["Puedo hablar español. (I can speak Spanish.)","No puedo ir hoy. (I can't go today.)","Puedo ir mañana. (I can go tomorrow.)","Quiero ir pero no puedo. (I want to go but I can't.)","Puedo entender pero no puedo hablar. (I can understand but I can't speak.)"]},
+
+{id:4,module:1,title:"Negatives & Time — No, Aquí, Ahora",goal:"Make any sentence negative, and add time and place to your sentences.",
+ words:["no puedo","tampoco","ahora","aquí"],
+ patternIds:[5],
+ cumulativeTest:true,cumulativeTestId:"CT1",
+ steps:[
+  {type:"explain",html:"<p>You already know how to say 'I don't want' and 'I can't.' Let's make the negative pattern completely solid.</p><p style='background:#fff5f5;border-radius:8px;padding:10px 14px;margin-top:10px;font-weight:700;color:#922b21'>no + [verb] = I don't / I can't / I'm not</p><p style='margin-top:10px'>This works for <strong>every verb you'll ever learn</strong>. The word 'no' never changes. It goes directly before the verb.</p>"},
+  {type:"prompt",en:"I can't speak now.",es:"No puedo hablar ahora.",explanation:"Ahora = now. Place it at the end. 'No puedo hablar ahora' — I can't speak now."},
+  {type:"prompt",en:"I can't go.",es:"No puedo ir.",explanation:"Short and clear. No puedo ir = I can't go."},
+  {type:"prompt",en:"I can eat here.",es:"Puedo comer aquí.",explanation:"Aquí = here. Note the accent on the í: ah-KEY. Place it at the end."},
+  {type:"prompt",en:"I can't eat here.",es:"No puedo comer aquí.",explanation:"Add 'no' before the verb — that's the only change."},
+  {type:"explain",html:"<p>There's a useful word for 'neither' or 'not either': <strong>tampoco</strong>.</p><p style='margin-top:8px'>Use it when you're agreeing with a negative: 'I don't want coffee.' — 'I don't either.' = 'Yo tampoco.'</p><p style='background:#f8f9fa;padding:10px;border-radius:8px;margin-top:8px'><strong>también</strong> = also (positive) &nbsp;|&nbsp; <strong>tampoco</strong> = neither / not either (negative)</p>"},
+  {type:"prompt",en:"I can't go today or tomorrow.",es:"No puedo ir hoy ni mañana.",explanation:"'Ni' = 'nor/or' in a negative sentence. No puedo ir hoy ni mañana — I can't go today or tomorrow."},
+  {type:"recall",prompt:"Build the longest sentence you can: 'I want to go but I can't go now.'",es:"Quiero ir pero no puedo ir ahora.",explanation:"You used: quiero, ir, pero, no puedo, ahora. Four lessons of vocabulary in one sentence."},
+  {type:"practice",prompt:"I can't eat here now.",answer:"no puedo comer aquí ahora",alt:["no puedo comer ahora aquí"],hint:"no + puedo + comer + here + now"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I can't go now.",answer:"no puedo ir ahora",alt:[]},
+  {type:"translate",q:"I can eat here.",answer:"puedo comer aquí",alt:[]},
+  {type:"translate",q:"I don't need help now.",answer:"no necesito ayuda ahora",alt:[]},
+  {type:"translate",q:"I want to go but I can't go today.",answer:"quiero ir pero no puedo ir hoy",alt:["quiero ir pero no puedo hoy"]},
+  {type:"mc",q:"What does 'tampoco' mean?",opts:["also","neither/not either","now","but"],answer:"neither/not either"},
+  {type:"translate",q:"I can't speak here.",answer:"no puedo hablar aquí",alt:[]},
+  {type:"fix",q:"No quiero ir no.",answer:"No quiero ir.",explanation:"'No' goes before the verb, not at the end."},
+  {type:"translate",q:"I want water but I can't go now.",answer:"quiero agua pero no puedo ir ahora",alt:[]},
+ ],
+ canSay:["No puedo ir ahora. (I can't go now.)","Puedo comer aquí. (I can eat here.)","Quiero ir pero no puedo. (I want to go but I can't.)","Yo tampoco. (Me neither.)"]},
+
+{id:5,module:2,title:"I Have — Tengo",goal:"Say what you have, including physical states like hunger, thirst, and tiredness.",
+ words:["tengo","hambre","sed","razón","prisa","frío","calor","años"],
+ patternIds:[6],
+ steps:[
+  {type:"explain",html:"<p>Your next key verb: <strong>tengo</strong> — <em>I have</em>.</p><p style='color:#7f8c8d;font-style:italic;margin-top:6px'>Say it: <strong>TEN-goh</strong></p><p style='margin-top:10px'>Tengo is used for <strong>possession</strong> (I have a car) but also for <strong>physical states</strong> — this is where Spanish feels different from English. Instead of 'I am hungry,' Spanish says 'I have hunger.'</p>"},
+  {type:"prompt",en:"I have time.",es:"Tengo tiempo.",explanation:"Tiempo = time (from Lesson 2). Tengo tiempo = I have time."},
+  {type:"prompt",en:"I'm hungry.",es:"Tengo hambre.",explanation:"Literally: 'I have hunger.' Hambre = hunger. Spanish uses tener for this — not estar."},
+  {type:"prompt",en:"I'm thirsty.",es:"Tengo sed.",explanation:"Literally: 'I have thirst.' Sed = thirst. Short word."},
+  {type:"prompt",en:"You're right.",es:"Tienes razón.",explanation:"Tienes = you have. Razón = reason/rightness. 'You have reason' = You're right. One of the most useful phrases in Spanish."},
+  {type:"prompt",en:"I'm in a hurry.",es:"Tengo prisa.",explanation:"Literally: 'I have hurry.' Prisa = hurry/rush."},
+  {type:"prompt",en:"I'm cold.",es:"Tengo frío.",explanation:"Literally: 'I have cold.' Frío = cold (noun). Note: never 'Estoy frío/a' for personal cold."},
+  {type:"prompt",en:"I'm hot.",es:"Tengo calor.",explanation:"Literally: 'I have heat.' Calor = heat. Be careful: 'Estoy caliente' means something different! Use tengo calor."},
+  {type:"cognate",word:"tengo",rule:"English '-or' words often become Spanish '-or' words — same root, same meaning.",pairs:[["calor","calor (heat)"],["color","color"],["terror","terror"],["humor","humor"]]},
+  {type:"recall",prompt:"Combine: 'I'm hungry and I need to eat.'",es:"Tengo hambre y necesito comer.",explanation:"You used tengo (lesson 5) and necesito (lesson 2) together. You're building naturally."},
+  {type:"practice",prompt:"I'm thirsty and I want water.",answer:"tengo sed y quiero agua",alt:[],hint:"tengo + sed + y + quiero + agua"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I have time.",answer:"tengo tiempo",alt:[]},
+  {type:"translate",q:"I'm hungry.",answer:"tengo hambre",alt:[]},
+  {type:"translate",q:"I'm thirsty.",answer:"tengo sed",alt:[]},
+  {type:"translate",q:"You're right.",answer:"tienes razón",alt:["tienes razon"]},
+  {type:"translate",q:"I'm in a hurry.",answer:"tengo prisa",alt:[]},
+  {type:"fix",q:"Estoy hambre.",answer:"Tengo hambre.",explanation:"Use 'tengo' not 'estoy' for hunger. 'I have hunger' is the Spanish pattern."},
+  {type:"translate",q:"I'm hungry and I need to eat.",answer:"tengo hambre y necesito comer",alt:[]},
+  {type:"translate",q:"I'm cold but I can wait.",answer:"tengo frío pero puedo esperar",alt:[]},
+ ],
+ canSay:["Tengo hambre. (I'm hungry.)","Tengo sed. (I'm thirsty.)","Tengo tiempo. (I have time.)","Tienes razón. (You're right.)","Tengo frío pero puedo esperar. (I'm cold but I can wait.)"]},
+
+{id:6,module:2,title:"I'm Going — Voy",goal:"Say where you're going and what you're going to do — the easiest way to talk about the future.",
+ words:["voy","voy a","al","el hotel","el restaurante","el aeropuerto","a"],
+ patternIds:[7],
+ cumulativeTest:true,cumulativeTestId:"CT2",
+ steps:[
+  {type:"explain",html:"<p>The verb for <em>to go</em> is <strong>ir</strong> — you already know this from Lesson 1.</p><p style='margin-top:8px'>The form for <em>I go / I'm going</em> is <strong>voy</strong>. Say it: <strong>BOY</strong>.</p><p style='margin-top:10px'>Voy is also the key to talking about the <strong>future</strong>. The pattern is simple:</p><p style='background:#f0fff4;border-radius:8px;padding:10px 14px;margin-top:10px;font-weight:700;color:#1e8449'>voy a + [infinitive] = I am going to [do something]</p>"},
+  {type:"prompt",en:"I'm going to the hotel.",es:"Voy al hotel.",explanation:"'Al' = 'to the' for masculine nouns. A + el = al (contracted). Al hotel, al restaurante, al aeropuerto."},
+  {type:"prompt",en:"I'm going to the restaurant.",es:"Voy al restaurante.",explanation:"Restaurante — looks just like English. Notice 'al' again."},
+  {type:"prompt",en:"I'm going to the airport.",es:"Voy al aeropuerto.",explanation:"Aeropuerto = airport. Aero (air) + puerto (port). You can work it out!"},
+  {type:"explain",html:"<p>For feminine destinations, use <strong>a la</strong> instead of al:</p><p style='background:#f8f9fa;padding:10px;border-radius:8px;margin-top:8px'><strong>al</strong> (a + el) → masculine: al hotel, al aeropuerto<br><strong>a la</strong> → feminine: a la farmacia (pharmacy), a la playa (beach)</p>"},
+  {type:"prompt",en:"I'm going to eat.",es:"Voy a comer.",explanation:"Voy a + infinitive = near future. 'I'm going to eat.' The 'a' here is required — part of the structure."},
+  {type:"prompt",en:"I'm going to speak with her.",es:"Voy a hablar con ella.",explanation:"Con = with. Ella = her/she. You can already make long useful sentences."},
+  {type:"prompt",en:"I'm not going to go.",es:"No voy a ir.",explanation:"Put 'no' before 'voy.' No voy a ir = I'm not going to go."},
+  {type:"recall",prompt:"Combine: 'I'm hungry and I'm going to eat at the restaurant.'",es:"Tengo hambre y voy a comer en el restaurante.",explanation:"En = in/at. 'El restaurante' = the restaurant. You just built a real, complete sentence."},
+  {type:"practice",prompt:"I'm going to the airport.",answer:"voy al aeropuerto",alt:[],hint:"voy + al + airport"},
+  {type:"practice",prompt:"I'm going to rest.",answer:"voy a descansar",alt:[],hint:"voy + a + basic form of 'to rest'"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I'm going to the hotel.",answer:"voy al hotel",alt:[]},
+  {type:"translate",q:"I'm going to eat.",answer:"voy a comer",alt:[]},
+  {type:"translate",q:"I'm not going to go.",answer:"no voy a ir",alt:[]},
+  {type:"translate",q:"I'm going to speak.",answer:"voy a hablar",alt:[]},
+  {type:"fix",q:"Voy a al hotel.",answer:"Voy al hotel.",explanation:"'Al' already contains 'a.' You don't need 'a al.' Just 'al.'"},
+  {type:"translate",q:"I'm hungry and I'm going to eat.",answer:"tengo hambre y voy a comer",alt:[]},
+  {type:"translate",q:"I can't go to the restaurant now.",answer:"no puedo ir al restaurante ahora",alt:[]},
+  {type:"translate",q:"I need to go to the airport.",answer:"necesito ir al aeropuerto",alt:[]},
+ ],
+ canSay:["Voy al hotel. (I'm going to the hotel.)","Voy a comer. (I'm going to eat.)","No voy a ir. (I'm not going to go.)","Tengo hambre y voy a comer. (I'm hungry and I'm going to eat.)"]},
+
+{id:7,module:3,title:"I Am — Estoy vs Soy",goal:"Understand the difference between two ways of saying 'I am' — and never confuse them again.",
+ words:["estoy","soy","bien","mal","cansado/a","de","listo/a"],
+ patternIds:[8,9],
+ steps:[
+  {type:"explain",html:"<p>Spanish has <strong>two verbs</strong> that both mean 'to be.' This surprises English speakers, but once you understand the logic, it becomes second nature.</p><table style='width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem'><tr style='background:#f8f9fa'><th style='padding:10px;text-align:left;border-bottom:2px solid #e0e0e0'>estoy (from estar)</th><th style='padding:10px;text-align:left;border-bottom:2px solid #e0e0e0'>soy (from ser)</th></tr><tr><td style='padding:8px 10px;border-bottom:1px solid #f0f0f0'>Feelings, health, mood</td><td style='padding:8px 10px;border-bottom:1px solid #f0f0f0'>Identity, nationality</td></tr><tr><td style='padding:8px 10px;border-bottom:1px solid #f0f0f0'>Location (where you are)</td><td style='padding:8px 10px;border-bottom:1px solid #f0f0f0'>Origin (where you're from)</td></tr><tr><td style='padding:8px 10px'>Temporary states (can change)</td><td style='padding:8px 10px'>Permanent traits (who you are)</td></tr></table><p style='margin-top:12px;font-style:italic;color:#7f8c8d'>Quick test: If it can change tomorrow, use estoy. If it's part of who you are, use soy.</p>"},
+  {type:"prompt",en:"I'm fine.",es:"Estoy bien.",explanation:"A feeling/state — can change. Use estoy. Bien = well/fine."},
+  {type:"prompt",en:"I'm not well.",es:"No estoy bien.",explanation:"Or: Estoy mal. Both work. Mal = badly/not well."},
+  {type:"prompt",en:"I'm tired.",es:"Estoy cansado.",explanation:"A temporary state — use estoy. Cansada if you're a woman: Estoy cansada."},
+  {type:"prompt",en:"I'm ready.",es:"Estoy listo.",explanation:"Ready is a state — can change. Estoy listo. (Estoy lista if you're a woman.)"},
+  {type:"prompt",en:"I'm Australian.",es:"Soy australiana.",explanation:"Nationality is identity — permanent. Use soy. Soy australiana (woman) / soy australiano (man)."},
+  {type:"prompt",en:"I'm from Brisbane.",es:"Soy de Brisbane.",explanation:"Origin uses soy. Soy de + city/country. De = from."},
+  {type:"prompt",en:"I'm at the hotel.",es:"Estoy en el hotel.",explanation:"Location uses estoy. En = in/at. You're at the hotel right now — that's temporary."},
+  {type:"recall",prompt:"Think: 'I'm tired but I'm going to the restaurant.' Which 'am' do you use?",es:"Estoy cansado pero voy al restaurante.",explanation:"Estoy for tired (state). Voy for going. You've combined four lessons."},
+  {type:"practice",prompt:"I'm Australian and I'm from Brisbane.",answer:"soy australiana y soy de brisbane",alt:["soy australiano y soy de brisbane","soy australiana y soy de Brisbane"],hint:"soy + nationality + y + soy + de + city"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I'm fine.",answer:"estoy bien",alt:[]},
+  {type:"translate",q:"I'm tired.",answer:"estoy cansado",alt:["estoy cansada"]},
+  {type:"translate",q:"I'm Australian.",answer:"soy australiana",alt:["soy australiano"]},
+  {type:"translate",q:"I'm from Brisbane.",answer:"soy de brisbane",alt:["soy de Brisbane"]},
+  {type:"mc",q:"I'm at the hotel — which verb?",opts:["soy","estoy"],answer:"estoy"},
+  {type:"mc",q:"I'm a teacher (profession) — which verb?",opts:["soy","estoy"],answer:"soy"},
+  {type:"fix",q:"Soy cansada.",answer:"Estoy cansada.",explanation:"Tired is a temporary feeling — use estoy, not soy."},
+  {type:"translate",q:"I'm not well but I can go.",answer:"no estoy bien pero puedo ir",alt:[]},
+ ],
+ canSay:["Estoy bien. (I'm fine.)","Estoy cansado/a. (I'm tired.)","Soy australiana/o. (I'm Australian.)","Soy de Brisbane. (I'm from Brisbane.)","Estoy en el hotel. (I'm at the hotel.)"]},
+
+{id:8,module:3,title:"There Is / There Are — Hay",goal:"Use hay to describe what exists around you — essential for asking about places, services and availability.",
+ words:["hay","un","una","no hay","mucho/a","cerca"],
+ patternIds:[10],
+ steps:[
+  {type:"explain",html:"<p>One of the most useful words in Spanish is <strong>hay</strong>.</p><p style='color:#7f8c8d;font-style:italic;margin-top:6px'>Say it: <strong>AYE</strong> (like the English letter 'I')</p><p style='margin-top:10px'><strong>Hay</strong> means both <em>there is</em> and <em>there are</em>. It never changes — one form for everything.</p><p style='background:#f0fff4;border-radius:8px;padding:10px 14px;margin-top:10px;font-weight:700;color:#1e8449'>hay + [noun] = there is/are [noun]<br>¿Hay + [noun]? = Is there / Are there [noun]?<br>No hay + [noun] = There is no / There are no [noun]</p>"},
+  {type:"prompt",en:"There's a taxi.",es:"Hay un taxi.",explanation:"Un = a (masculine). Hay un taxi = There's a taxi."},
+  {type:"prompt",en:"Is there a hotel nearby?",es:"¿Hay un hotel cerca?",explanation:"¿Hay...? = Is there...? Cerca = nearby. This is one of the most useful travel questions."},
+  {type:"prompt",en:"There's no time.",es:"No hay tiempo.",explanation:"No before hay makes it negative. 'No hay tiempo' = There's no time."},
+  {type:"prompt",en:"There's no problem.",es:"No hay problema.",explanation:"'No hay problema' — you'll hear this constantly in Latin America. It means 'No problem / Don't worry.'"},
+  {type:"prompt",en:"There are a lot of people.",es:"Hay mucha gente.",explanation:"Gente = people (feminine noun, so mucha not mucho). Hay mucha gente = There are a lot of people."},
+  {type:"prompt",en:"Is there a restaurant here?",es:"¿Hay un restaurante aquí?",explanation:"Aquí = here (from Lesson 4). ¿Hay un restaurante aquí? — perfect for when you're exploring a new area."},
+  {type:"recall",prompt:"'I'm hungry — is there a restaurant nearby?'",es:"Tengo hambre. ¿Hay un restaurante cerca?",explanation:"Two sentences. Both completely natural. You're building real conversations."},
+  {type:"practice",prompt:"Is there a doctor here?",answer:"¿hay un médico aquí?",alt:["hay un médico aquí","hay un medico aqui","¿hay un medico aqui?"],hint:"¿hay + un médico + aquí?"},
+ ],
+ miniTest:[
+  {type:"translate",q:"There's a taxi.",answer:"hay un taxi",alt:[]},
+  {type:"translate",q:"Is there a hotel nearby?",answer:"¿hay un hotel cerca?",alt:["hay un hotel cerca"]},
+  {type:"translate",q:"There's no problem.",answer:"no hay problema",alt:[]},
+  {type:"translate",q:"There are a lot of people.",answer:"hay mucha gente",alt:[]},
+  {type:"translate",q:"Is there a restaurant here?",answer:"¿hay un restaurante aquí?",alt:["hay un restaurante aqui","¿hay un restaurante aqui?"]},
+  {type:"fix",q:"Hay mucho gente.",answer:"Hay mucha gente.",explanation:"Gente is feminine, so use 'mucha' not 'mucho.'"},
+  {type:"translate",q:"I'm hungry — is there a restaurant?",answer:"tengo hambre. ¿hay un restaurante?",alt:["tengo hambre, ¿hay un restaurante?"]},
+  {type:"mc",q:"'No hay problema' means:",opts:["No problem","No hay","There's a problem","Not here"],answer:"No problem"},
+ ],
+ canSay:["Hay un taxi. (There's a taxi.)","¿Hay un hotel cerca? (Is there a hotel nearby?)","No hay problema. (No problem.)","Hay mucha gente. (There are a lot of people.)"]},
+
+{id:9,module:3,title:"Asking Questions — ¿Qué? ¿Dónde? ¿Cómo?",goal:"Ask the most essential questions in Spanish — what, where, when, how, and how much.",
+ words:["¿qué?","¿dónde?","¿cuándo?","¿cómo?","¿cuánto/a?"],
+ patternIds:[11,12],
+ steps:[
+  {type:"explain",html:"<p>Question words in Spanish work very similarly to English. Put them at the start, then the verb.</p><p style='margin-top:10px'>Important: every question word has an accent mark. This <strong>distinguishes</strong> the question word from the same word used as a connector:</p><p style='background:#f8f9fa;border-radius:8px;padding:10px;margin-top:8px;font-size:.88rem'><strong>¿qué?</strong> (what?) vs <strong>que</strong> (that, as in: 'I know that...')<br><strong>¿cómo?</strong> (how?) vs <strong>como</strong> (as/like, or I eat)</p>"},
+  {type:"prompt",en:"What do you want?",es:"¿Qué quieres?",explanation:"¿Qué? = What? Quieres = you want (from querer). Notice how naturally it flows from what you know."},
+  {type:"prompt",en:"What do you need?",es:"¿Qué necesitas?",explanation:"Necesitas = you need. The same pattern as ¿Qué quieres? Just swap the verb."},
+  {type:"prompt",en:"What's here?",es:"¿Qué hay aquí?",explanation:"¿Qué hay? = What is there? Combine your question word with hay."},
+  {type:"prompt",en:"Where is the hotel?",es:"¿Dónde está el hotel?",explanation:"¿Dónde? = Where? Está = is (location — from estar). Always use está for locations."},
+  {type:"prompt",en:"Where can I eat?",es:"¿Dónde puedo comer?",explanation:"¿Dónde puedo + infinitive? = Where can I...? Incredibly useful travel question."},
+  {type:"prompt",en:"When can you go?",es:"¿Cuándo puedes ir?",explanation:"¿Cuándo? = When? Puedes = you can. Another verb pair you can freely swap."},
+  {type:"prompt",en:"How are you?",es:"¿Cómo estás?",explanation:"The most common greeting. ¿Cómo? = How? Estás = you are (from estar). Answer: Estoy bien, gracias."},
+  {type:"prompt",en:"How much does it cost?",es:"¿Cuánto cuesta?",explanation:"¿Cuánto? = How much? Cuesta = it costs. This is essential for shopping and ordering."},
+  {type:"recall",prompt:"Ask: 'Where is there a restaurant nearby?'",es:"¿Dónde hay un restaurante cerca?",explanation:"You combined ¿dónde?, hay, and cerca — all from this course."},
+  {type:"practice",prompt:"Where can I find a taxi?",answer:"¿dónde puedo encontrar un taxi?",alt:["¿dónde hay un taxi?","donde puedo encontrar un taxi"],hint:"¿Dónde + puedo + ...?"},
+ ],
+ miniTest:[
+  {type:"translate",q:"What do you want?",answer:"¿qué quieres?",alt:["qué quieres"]},
+  {type:"translate",q:"Where is the hotel?",answer:"¿dónde está el hotel?",alt:["dónde está el hotel","donde esta el hotel"]},
+  {type:"translate",q:"How are you?",answer:"¿cómo estás?",alt:["como estas","cómo estás"]},
+  {type:"translate",q:"How much does it cost?",answer:"¿cuánto cuesta?",alt:["cuánto cuesta","cuanto cuesta"]},
+  {type:"translate",q:"When can you go?",answer:"¿cuándo puedes ir?",alt:["cuándo puedes ir","cuando puedes ir"]},
+  {type:"mc",q:"For location questions, use ¿dónde? with:",opts:["soy","estoy/está","hay or está","tengo"],answer:"hay or está"},
+  {type:"translate",q:"Where can I eat here?",answer:"¿dónde puedo comer aquí?",alt:["donde puedo comer aqui"]},
+  {type:"fix",q:"¿Como estas?",answer:"¿Cómo estás?",explanation:"Both words need accents: cómo and estás."},
+ ],
+ canSay:["¿Qué quieres? (What do you want?)","¿Dónde está el hotel? (Where is the hotel?)","¿Cómo estás? (How are you?)","¿Cuánto cuesta? (How much does it cost?)","¿Dónde puedo comer? (Where can I eat?)"]},
+
+{id:10,module:3,title:"Putting It All Together",goal:"Review and combine everything from Lessons 1–9. Build longer, more natural sentences confidently.",
+ words:["querer","poder","necesitar","tener"],
+ patternIds:[1,2,3,4,5,6,7,8,9,10,11,12],
+ cumulativeTest:true,cumulativeTestId:"CT3",
+ steps:[
+  {type:"explain",html:"<p>In this lesson, you'll review everything and push your sentences further.</p><p style='margin-top:8px'>You now have: <strong>quiero · necesito · puedo · tengo · voy · estoy · soy · hay</strong> — and question words. That's enough to handle dozens of real situations.</p>"},
+  {type:"recall",prompt:"'I'm hungry but there's no restaurant here.'",es:"Tengo hambre pero no hay restaurante aquí.",explanation:"Tengo (Lesson 5), no hay (Lesson 8), aquí (Lesson 4). Three lessons, one natural sentence."},
+  {type:"recall",prompt:"'I need to go to the hotel — where is it?'",es:"Necesito ir al hotel. ¿Dónde está?",explanation:"Two sentences. Necesito ir (Lesson 2), al hotel (Lesson 6), ¿Dónde está? (Lesson 9)."},
+  {type:"recall",prompt:"'I'm tired and I can't go but I'm going to rest.'",es:"Estoy cansado y no puedo ir pero voy a descansar.",explanation:"Estoy (L7), no puedo (L3/4), voy a + infinitive (L6). Four lessons combined."},
+  {type:"prompt",en:"I want to eat but there's no restaurant nearby.",es:"Quiero comer pero no hay restaurante cerca.",explanation:"Quiero (L1), no hay (L8), cerca (L8). Complete and natural."},
+  {type:"prompt",en:"I need help — is there a doctor here?",es:"Necesito ayuda. ¿Hay un médico aquí?",explanation:"Necesito (L2), hay (L8), médico (L2), aquí (L4). This could be a real emergency sentence."},
+  {type:"prompt",en:"How much does the coffee cost?",es:"¿Cuánto cuesta el café?",explanation:"¿Cuánto? (L9), cuesta (L9), el café (L1)."},
+  {type:"explain",html:"<p>You've completed the first three modules. Here's a summary of the core verbs you now control:</p><table style='width:100%;border-collapse:collapse;font-size:.87rem;margin-top:10px'><tr style='background:#1a252f;color:white'><th style='padding:8px;text-align:left'>I (yo)</th><th style='padding:8px;text-align:left'>You (tú)</th><th style='padding:8px;text-align:left'>Meaning</th></tr><tr style='border-bottom:1px solid #e0e0e0'><td style='padding:7px 8px'>quiero</td><td style='padding:7px 8px'>quieres</td><td style='padding:7px 8px'>I want / you want</td></tr><tr style='border-bottom:1px solid #e0e0e0;background:#f8f9fa'><td style='padding:7px 8px'>necesito</td><td style='padding:7px 8px'>necesitas</td><td style='padding:7px 8px'>I need / you need</td></tr><tr style='border-bottom:1px solid #e0e0e0'><td style='padding:7px 8px'>puedo</td><td style='padding:7px 8px'>puedes</td><td style='padding:7px 8px'>I can / you can</td></tr><tr style='border-bottom:1px solid #e0e0e0;background:#f8f9fa'><td style='padding:7px 8px'>tengo</td><td style='padding:7px 8px'>tienes</td><td style='padding:7px 8px'>I have / you have</td></tr><tr style='border-bottom:1px solid #e0e0e0'><td style='padding:7px 8px'>voy</td><td style='padding:7px 8px'>vas</td><td style='padding:7px 8px'>I go / you go</td></tr><tr style='border-bottom:1px solid #e0e0e0;background:#f8f9fa'><td style='padding:7px 8px'>estoy</td><td style='padding:7px 8px'>estás</td><td style='padding:7px 8px'>I am / you are (state)</td></tr><tr><td style='padding:7px 8px'>soy</td><td style='padding:7px 8px'>eres</td><td style='padding:7px 8px'>I am / you are (identity)</td></tr></table>"},
+  {type:"practice",prompt:"I'm tired and I need to rest but I can't go now.",answer:"estoy cansado y necesito descansar pero no puedo ir ahora",alt:["estoy cansada y necesito descansar pero no puedo ir ahora"],hint:"estoy + cansado/a + y + necesito + descansar + pero + no puedo + ir + ahora"},
+ ],
+ miniTest:[
+  {type:"translate",q:"I'm hungry but there's no restaurant here.",answer:"tengo hambre pero no hay restaurante aquí",alt:["tengo hambre pero no hay un restaurante aquí"]},
+  {type:"translate",q:"Where can I eat nearby?",answer:"¿dónde puedo comer cerca?",alt:["donde puedo comer cerca"]},
+  {type:"translate",q:"I need to go to the airport.",answer:"necesito ir al aeropuerto",alt:[]},
+  {type:"translate",q:"I'm tired but I'm going to the hotel.",answer:"estoy cansado pero voy al hotel",alt:["estoy cansada pero voy al hotel"]},
+  {type:"fix",q:"Estoy australiana.",answer:"Soy australiana.",explanation:"Nationality uses soy (identity), not estoy (temporary state)."},
+  {type:"translate",q:"How much does it cost?",answer:"¿cuánto cuesta?",alt:["cuanto cuesta"]},
+  {type:"translate",q:"I want to eat but I can't now.",answer:"quiero comer pero no puedo ahora",alt:[]},
+  {type:"translate",q:"Is there a doctor here?",answer:"¿hay un médico aquí?",alt:["hay un médico aquí","hay un medico aqui"]},
+ ],
+ canSay:["Tengo hambre pero no hay restaurante cerca. (I'm hungry but there's no restaurant nearby.)","Necesito ir al aeropuerto. ¿Dónde está? (I need to go to the airport. Where is it?)","Estoy cansada pero voy a descansar. (I'm tired but I'm going to rest.)","¿Cuánto cuesta? (How much does it cost?)"]},
+{id:11,module:4,title:"Hacer — To Do / To Make",goal:"Use hacer for everyday actions and questions like ¿Qué haces?",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–10 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:12,module:4,title:"Present Tense — All Pronouns",goal:"Conjugate present tense verbs with all pronouns (yo, tú, él, nosotros, ellos).",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–11 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:13,module:4,title:"Ser & Estar Deep Dive",goal:"Master the estoy vs soy distinction with more examples and edge cases.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–12 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:14,module:5,title:"¿Quién? ¿Por qué? ¿Cuál?",goal:"Ask who, why, and which questions fluently.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–13 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:15,module:5,title:"Yes/No Questions",goal:"Form yes/no questions and understand inversion.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–14 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:16,module:5,title:"Asking for Help & Directions",goal:"Ask for help, directions, and understand responses.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–15 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:17,module:6,title:"At the Restaurant",goal:"Order food and drinks confidently at a restaurant.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–16 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:18,module:6,title:"Getting Around — Taxis & Buses",goal:"Use taxis, buses, and rideshare apps in Spanish.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–17 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:19,module:6,title:"At the Hotel",goal:"Check in, make requests, and handle hotel situations.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–18 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:20,module:6,title:"Shopping & Prices",goal:"Ask prices, bargain politely, and understand numbers in context.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–19 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:21,module:7,title:"I Went — Fui",goal:"Say what you did using the past tense of ir.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–20 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:22,module:7,title:"I Did — Hice",goal:"Say what you did using the past tense of hacer.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–21 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:23,module:7,title:"I Had — Tuve",goal:"Say what you had using the past tense of tener.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–22 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:24,module:7,title:"I Wanted / I Could — Quería / Podía",goal:"Describe what you wanted or could do in the past.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–23 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:25,module:7,title:"Time Markers for the Past",goal:"Use past time expressions naturally in conversation.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–24 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:26,module:8,title:"Conversation 1 — Meeting Someone",goal:"Introduce yourself, ask about others, build rapport.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–25 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:27,module:8,title:"Conversation 2 — Ordering Food",goal:"Order food, understand the menu, handle the bill.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–26 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:28,module:8,title:"Conversation 3 — Getting Directions",goal:"Ask for and follow directions confidently.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–27 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:29,module:8,title:"Conversation 4 — Solving a Problem",goal:"Handle delays, problems, and unexpected situations.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–28 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+{id:30,module:8,title:"Final Review — You Can Speak Spanish",goal:"Review all patterns and hold a full Spanish conversation.",words:[],patternIds:[],steps:[{type:'explain',html:'<p><strong>This lesson is coming soon.</strong> Complete Lessons 1–29 first to unlock it. The content is being built progressively — just like how we build sentences.</p>'}],miniTest:[],canSay:[]},
+
+];
+
+// Cumulative tests
+const CUMULATIVE_TESTS = {
+ CT1:{title:"Cumulative Test 1",subtitle:"Lessons 1–4 · quiero, necesito, puedo, negatives, time & place",questions:[
+  {type:"translate",q:"I want to eat here.",answer:"quiero comer aquí",alt:[]},
+  {type:"translate",q:"I need a taxi now.",answer:"necesito un taxi ahora",alt:[]},
+  {type:"translate",q:"I can go tomorrow.",answer:"puedo ir mañana",alt:[]},
+  {type:"translate",q:"I can't speak Spanish.",answer:"no puedo hablar español",alt:[]},
+  {type:"translate",q:"I want coffee and water.",answer:"quiero café y agua",alt:[]},
+  {type:"fix",q:"Necesito a descansar ahora.",answer:"Necesito descansar ahora.",explanation:"No 'a' between necesito and the infinitive."},
+  {type:"translate",q:"I need help but I can't call.",answer:"necesito ayuda pero no puedo llamar",alt:[]},
+  {type:"translate",q:"I want to eat but I can't now.",answer:"quiero comer pero no puedo ahora",alt:[]},
+  {type:"mc",q:"'I can't go' in Spanish:",opts:["No ir puedo","No puedo ir","Puedo no ir","No voy puedo"],answer:"No puedo ir"},
+  {type:"translate",q:"I don't need money.",answer:"no necesito dinero",alt:[]},
+ ]},
+ CT2:{title:"Cumulative Test 2",subtitle:"Lessons 1–6 · adding tengo and voy",questions:[
+  {type:"translate",q:"I'm hungry and I'm going to eat.",answer:"tengo hambre y voy a comer",alt:[]},
+  {type:"translate",q:"I'm going to the hotel.",answer:"voy al hotel",alt:[]},
+  {type:"translate",q:"I need to go to the airport.",answer:"necesito ir al aeropuerto",alt:[]},
+  {type:"translate",q:"I have time.",answer:"tengo tiempo",alt:[]},
+  {type:"translate",q:"I'm not going to go.",answer:"no voy a ir",alt:[]},
+  {type:"fix",q:"Tengo hambra y voy a comar.",answer:"Tengo hambre y voy a comer.",explanation:"hambre (not hambra) and comer (not comar)."},
+  {type:"translate",q:"I can't go — I'm in a hurry.",answer:"no puedo ir, tengo prisa",alt:["no puedo ir tengo prisa"]},
+  {type:"translate",q:"I'm going to rest today.",answer:"voy a descansar hoy",alt:[]},
+  {type:"mc",q:"'Al' is a contraction of:",opts:["a + la","a + el","en + el","de + el"],answer:"a + el"},
+  {type:"translate",q:"You're right — I need to go.",answer:"tienes razón, necesito ir",alt:["tienes razón. necesito ir"]},
+ ]},
+ CT3:{title:"Cumulative Test 3",subtitle:"Lessons 1–9 · full review · real sentences",questions:[
+  {type:"translate",q:"I'm tired but I'm going to the restaurant.",answer:"estoy cansado pero voy al restaurante",alt:["estoy cansada pero voy al restaurante"]},
+  {type:"translate",q:"Is there a hotel nearby?",answer:"¿hay un hotel cerca?",alt:["hay un hotel cerca"]},
+  {type:"translate",q:"How much does it cost?",answer:"¿cuánto cuesta?",alt:["cuanto cuesta"]},
+  {type:"translate",q:"Where can I eat?",answer:"¿dónde puedo comer?",alt:["donde puedo comer"]},
+  {type:"translate",q:"I need help — is there a doctor here?",answer:"necesito ayuda. ¿hay un médico aquí?",alt:["necesito ayuda hay un médico aquí"]},
+  {type:"fix",q:"¿Donde esta el hotel?",answer:"¿Dónde está el hotel?",explanation:"Question words need accents: dónde, and está needs an accent too."},
+  {type:"translate",q:"I'm Australian and I'm from Brisbane.",answer:"soy australiana y soy de brisbane",alt:["soy australiano y soy de brisbane"]},
+  {type:"fix",q:"Estoy australiana.",answer:"Soy australiana.",explanation:"Nationality = identity. Use soy, not estoy."},
+  {type:"translate",q:"What do you need?",answer:"¿qué necesitas?",alt:["que necesitas"]},
+  {type:"translate",q:"I want to go but I can't — there's no taxi here.",answer:"quiero ir pero no puedo. no hay taxi aquí",alt:["quiero ir pero no puedo, no hay taxi aquí"]},
+ ]},
+};
+
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let progress = JSON.parse(localStorage.getItem('sp_course_progress') || '{}');
+// progress[lessonId] = { completed, score, testScore, date }
+let reviewQueue = JSON.parse(localStorage.getItem('sp_review_queue') || '[]');
+// reviewQueue = [{type:'word'|'pattern', id, nextDue, streak}]
+
+function saveProgress() {
+  localStorage.setItem('sp_course_progress', JSON.stringify(progress));
+  localStorage.setItem('sp_review_queue', JSON.stringify(reviewQueue));
+}
+
+function addToReview(type, id) {
+  const existing = reviewQueue.find(r => r.type === type && r.id === id);
+  if (!existing) reviewQueue.push({type, id, nextDue: Date.now(), streak: 0});
+  saveProgress();
+}
+
+let currentLesson = null;
+let currentStep = 0;
+let currentView = 'home';
+let testAnswers = {};
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function nav(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(view + '-view').classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const tab = document.querySelector(`.nav-tab[onclick="nav('${view}')"]`);
+  if (tab) tab.classList.add('active');
+  currentView = view;
+  if (view === 'home') renderHome();
+  else if (view === 'dashboard') renderDashboard();
+  else if (view === 'wordbank') renderWordbank();
+  else if (view === 'patterns') renderPatterns();
+  else if (view === 'review') renderReview();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════════════
+function renderHome() {
+  const completed = Object.keys(progress).filter(k => progress[k].completed).length;
+  const pct = Math.round((completed / LESSONS.length) * 100);
+  const nextLesson = LESSONS.find(l => !progress[l.id]?.completed) || LESSONS[0];
+
+  const v = document.getElementById('home-view');
+  v.innerHTML = `
+    <div class="hero">
+      <h2>Build &amp; Speak Spanish</h2>
+      <p>You won't memorise lists. You won't do homework. You'll <strong>think in Spanish</strong> from the first lesson — discovering how the language works, one sentence at a time.</p>
+      <div class="promise-box"><strong>Promise:</strong> By the end of Lesson 1, you will be able to say what you want, what you don't want, and what you want to do — entirely in Spanish.</div>
+      <button class="btn btn-primary" onclick="openLesson(${nextLesson.id})">${completed === 0 ? '▶ Start Lesson 1' : `▶ Continue — Lesson ${nextLesson.id}`}</button>
+      ${completed > 0 ? `<span style="margin-left:14px;opacity:.7;font-size:.85rem">${completed}/${LESSONS.length} lessons · ${pct}% complete</span>` : ''}
+    </div>
+    <div class="section-label">The 8 Modules</div>
+    <div class="module-grid">
+    ${MODULES.map(m => {
+      const mLessons = LESSONS.filter(l => l.module === m.id);
+      const mDone = mLessons.filter(l => progress[l.id]?.completed).length;
+      const mPct = Math.round((mDone / mLessons.length) * 100);
+      return `<div class="module-card" onclick="nav('dashboard')">
+        <div class="color-bar" style="background:${m.color}"></div>
+        <h4>${m.title}</h4>
+        <p style="margin-top:4px">${mLessons.length} lessons</p>
+        <div class="count">${mDone}/${mLessons.length} complete</div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${mPct}%;background:${m.color}"></div></div>
+      </div>`;
+    }).join('')}
+    </div>
+    <div style="margin-top:28px;padding:18px;background:var(--card);border-radius:var(--radius);border:1px solid var(--border)">
+      <div class="section-label" style="margin-top:0">How this course works</div>
+      <p style="font-size:.9rem;line-height:1.7;color:var(--muted)">
+        Each lesson introduces 5–10 new words and 1–3 sentence patterns. You'll be asked to <strong>think of the Spanish before seeing it</strong>. Every lesson builds on the last. Tests include all previous material. There's no pressure — only progress.
+      </p>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+function renderDashboard() {
+  const completed = Object.keys(progress).filter(k => progress[k].completed).length;
+  const wordsLearned = WORDS.filter(w => {
+    const l = LESSONS.find(l => l.id === w.lesson);
+    return l && progress[l.id]?.completed;
+  }).length;
+
+  const v = document.getElementById('dashboard-view');
+  v.innerHTML = `
+    <div class="page-title">Your Course</div>
+    <div class="page-sub">Track your progress and pick up where you left off.</div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="num" style="color:var(--blue)">${completed}</div><div class="lbl">Lessons Complete</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--green)">${wordsLearned}</div><div class="lbl">Words Learned</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--orange)">${reviewQueue.filter(r=>r.nextDue <= Date.now()).length}</div><div class="lbl">Items to Review</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--purple)">${LESSONS.length - completed}</div><div class="lbl">Lessons Remaining</div></div>
+    </div>
+    ${MODULES.map(m => {
+      const mLessons = LESSONS.filter(l => l.module === m.id);
+      return `<div class="mod-header">
+        <div class="mod-dot" style="background:${m.color}"></div>
+        <h3>Module ${m.id}: ${m.title}</h3>
+      </div>
+      ${mLessons.map(l => {
+        const p = progress[l.id];
+        const isNext = !p?.completed && LESSONS.filter(ll => ll.id < l.id).every(ll => progress[ll.id]?.completed);
+        const locked = !p?.completed && !isNext && l.id > 1;
+        return `<div class="lesson-list-item ${p?.completed ? 'done' : isNext ? 'active' : ''}" onclick="${locked ? '' : `openLesson(${l.id})`}" style="${locked ? 'opacity:.5;cursor:default' : ''}">
+          <div class="lli-num">${p?.completed ? '✓' : l.id}</div>
+          <div class="lli-info">
+            <div class="lli-title">${l.title}</div>
+            <div class="lli-meta">${l.goal.substring(0,70)}${l.goal.length > 70 ? '...' : ''}</div>
+          </div>
+          <span class="lli-status ${p?.completed ? 'badge-done' : isNext ? 'badge-next' : 'badge-lock'}">${p?.completed ? '✓ Done' : isNext ? '▶ Next' : locked ? '🔒' : 'Start'}</span>
+        </div>`;
+      }).join('')}`;
+    }).join('')}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LESSON RUNNER
+// ═══════════════════════════════════════════════════════════════
+function openLesson(id) {
+  currentLesson = LESSONS.find(l => l.id === id);
+  currentStep = 0;
+  testAnswers = {};
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('lesson-view').classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  renderLessonPage();
+}
+
+function renderLessonPage() {
+  const l = currentLesson;
+  const totalSteps = l.steps.length;
+  const pct = Math.round((currentStep / totalSteps) * 100);
+  const mod = MODULES.find(m => m.id === l.module);
+  const v = document.getElementById('lesson-view');
+
+  const wordsHtml = l.words.map(w => {
+    const wd = WORDS.find(x => x.es === w || x.es.startsWith(w));
+    return wd ? `<div class="word-pill"><strong>${wd.es}</strong> — ${wd.en}</div>` : `<div class="word-pill"><strong>${w}</strong></div>`;
+  }).join('');
+
+  v.innerHTML = `
+    <div class="lesson-progress"><div class="lesson-progress-fill" style="width:${pct}%"></div></div>
+    <div class="lesson-header">
+      <div class="lh-top">
+        <button class="btn btn-ghost btn-sm" onclick="nav('dashboard')">← Course</button>
+        <span style="font-size:.78rem;color:var(--muted);margin-left:4px">Module ${l.module}: ${mod?.title}</span>
+      </div>
+      <div class="lesson-num">Lesson ${l.id}</div>
+      <h2>${l.title}</h2>
+    </div>
+    <div class="goal-box"><strong>Goal:</strong> ${l.goal}</div>
+    ${wordsHtml ? `<div class="section-label">New in this lesson</div><div class="new-words-strip">${wordsHtml}</div>` : ''}
+    <div id="steps-container"></div>`;
+
+  renderCurrentStep();
+}
+
+function renderCurrentStep() {
+  const l = currentLesson;
+  const container = document.getElementById('steps-container');
+  if (!container) return;
+
+  // If all steps done, show mini-test
+  if (currentStep >= l.steps.length) {
+    renderMiniTest();
+    return;
+  }
+
+  // Update progress bar
+  const pct = Math.round((currentStep / l.steps.length) * 100);
+  const bar = document.querySelector('.lesson-progress-fill');
+  if (bar) bar.style.width = pct + '%';
+
+  const step = l.steps[currentStep];
+  const stepHtml = buildStepHtml(step, currentStep);
+  const div = document.createElement('div');
+  div.id = `step-${currentStep}`;
+  div.innerHTML = stepHtml;
+  container.appendChild(div);
+  div.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function buildStepHtml(step, idx) {
+  if (step.type === 'explain') {
+    return `<div class="step-card explain">
+      <div class="step-type">📖 Explanation</div>
+      ${step.html}
+      <div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="nextStep(${idx})">Continue →</button></div>
+    </div>`;
+  }
+  if (step.type === 'prompt') {
+    return `<div class="step-card prompt">
+      <div class="step-type">💭 Think it through</div>
+      <div class="en-prompt">"${step.en}"</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-top:4px">Think of the Spanish, then reveal:</p>
+      <button class="btn btn-warn btn-sm" onclick="revealStep(${idx})" id="reveal-btn-${idx}">Show Spanish ▾</button>
+      <div class="reveal-box" id="reveal-${idx}">
+        <div class="es-answer">${step.es}</div>
+        <div class="explain-text">${step.explanation}</div>
+        <div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="nextStep(${idx})">Continue →</button></div>
+      </div>
+    </div>`;
+  }
+  if (step.type === 'recall') {
+    return `<div class="step-card recall">
+      <div class="step-type">🔄 Recall — combining what you know</div>
+      <div class="en-prompt">${step.prompt}</div>
+      <button class="btn btn-warn btn-sm" onclick="revealStep(${idx})" id="reveal-btn-${idx}">Show Answer ▾</button>
+      <div class="reveal-box" id="reveal-${idx}">
+        <div class="es-answer">${step.es}</div>
+        <div class="explain-text">${step.explanation}</div>
+        <div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="nextStep(${idx})">Continue →</button></div>
+      </div>
+    </div>`;
+  }
+  if (step.type === 'cognate') {
+    return `<div class="step-card cognate">
+      <div class="step-type">🔗 Word connection</div>
+      <p style="font-size:.9rem">${step.rule}</p>
+      <div class="cognate-box">
+        ${step.pairs.map(([es,en]) => `<div class="cognate-pair"><strong style="color:var(--blue)">${es}</strong><span class="arrow">↔</span><span>${en}</span></div>`).join('')}
+      </div>
+      <div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="nextStep(${idx})">Continue →</button></div>
+    </div>`;
+  }
+  if (step.type === 'practice') {
+    return `<div class="step-card practice">
+      <div class="step-type">✏️ Your turn</div>
+      <div class="en-prompt">"${step.prompt}"</div>
+      ${step.hint ? `<div class="hint-text">Hint: ${step.hint}</div>` : ''}
+      <input type="text" class="practice-input" id="practice-input-${idx}" placeholder="Type in Spanish…" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" onclick="checkPractice(${idx})">Check</button>
+        <button class="btn btn-ghost btn-sm" onclick="skipPractice(${idx})">Show answer</button>
+      </div>
+      <div class="feedback-box" id="practice-feedback-${idx}"></div>
+    </div>`;
+  }
+  return `<div class="step-card explain"><p>${JSON.stringify(step)}</p></div>`;
+}
+
+function revealStep(idx) {
+  document.getElementById(`reveal-${idx}`).classList.add('shown');
+  const btn = document.getElementById(`reveal-btn-${idx}`);
+  if (btn) btn.style.display = 'none';
+}
+
+function nextStep(idx) {
+  currentStep++;
+  renderCurrentStep();
+}
+
+function normalise(s) {
+  return (s||'').trim().toLowerCase()
+    .replace(/[áà]/g,'a').replace(/[éè]/g,'e').replace(/[íì]/g,'i')
+    .replace(/[óò]/g,'o').replace(/[úù]/g,'u').replace(/ñ/g,'n')
+    .replace(/[¿¡]/g,'').replace(/[.,!?]/g,'').replace(/\s+/g,' ');
+}
+
+function checkPractice(idx) {
+  const step = currentLesson.steps[idx];
+  const inp = document.getElementById(`practice-input-${idx}`);
+  const fb = document.getElementById(`practice-feedback-${idx}`);
+  const val = inp.value;
+  const correct = normalise(val) === normalise(step.answer) || (step.alt||[]).some(a => normalise(val) === normalise(a));
+  inp.classList.add(correct ? 'correct' : 'wrong');
+  fb.classList.add('shown', correct ? 'good' : 'bad');
+  if (correct) {
+    fb.innerHTML = '✓ Excellent! ' + (step.explanation || '');
+    setTimeout(() => nextStep(idx), 1400);
+  } else {
+    fb.innerHTML = `✗ Not quite. The answer is: <strong>${step.answer}</strong>. ${step.explanation || ''}`;
+    addToReview('pattern', step.answer);
+  }
+}
+
+function skipPractice(idx) {
+  const step = currentLesson.steps[idx];
+  const fb = document.getElementById(`practice-feedback-${idx}`);
+  fb.classList.add('shown', 'bad');
+  fb.innerHTML = `Answer: <strong>${step.answer}</strong>. ${step.explanation || ''}`;
+  setTimeout(() => nextStep(idx), 2000);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MINI TEST
+// ═══════════════════════════════════════════════════════════════
+function renderMiniTest() {
+  const l = currentLesson;
+  const v = document.getElementById('lesson-view');
+  const bar = document.querySelector('.lesson-progress-fill');
+  if (bar) bar.style.width = '95%';
+
+  let qHtml = l.miniTest.map((q, i) => buildTestQHtml(q, i, 'mt')).join('');
+
+  const existing = v.querySelector('#mini-test-container');
+  if (existing) existing.remove();
+
+  const div = document.createElement('div');
+  div.id = 'mini-test-container';
+  div.innerHTML = `
+    <div class="mini-test">
+      <h3>📝 Lesson ${l.id} Mini-Test</h3>
+      <div class="mt-sub">${l.miniTest.length} questions — translate, build, and fix sentences.</div>
+      ${qHtml}
+      <div class="btn-row"><button class="btn btn-primary" onclick="submitMiniTest()">Submit Test</button></div>
+      <div class="mt-score" id="mt-score-panel"></div>
+    </div>`;
+  v.appendChild(div);
+  div.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function buildTestQHtml(q, i, prefix) {
+  const typeLabel = {translate:'Translate to Spanish',fix:'Fix the mistake',mc:'Choose the correct answer',complete:'Complete the sentence'}[q.type] || q.type;
+  if (q.type === 'mc') {
+    return `<div class="mt-q" id="${prefix}-q-${i}">
+      <div class="mt-q-label">${typeLabel}</div>
+      <div class="mt-q-text">${q.q}</div>
+      <div class="mt-opts">${q.opts.map(o => `<div class="mt-opt" onclick="selectMCQ('${prefix}',${i},'${o.replace(/'/g,"\'")}',this)">${o}</div>`).join('')}</div>
+      <div class="mt-feedback" id="${prefix}-fb-${i}"></div>
+    </div>`;
+  }
+  return `<div class="mt-q" id="${prefix}-q-${i}">
+    <div class="mt-q-label">${typeLabel}</div>
+    <div class="mt-q-text">${q.q}</div>
+    <input type="text" class="mt-input" id="${prefix}-input-${i}" placeholder="Your answer…" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div class="mt-feedback" id="${prefix}-fb-${i}"></div>
+  </div>`;
+}
+
+function selectMCQ(prefix, idx, val, el) {
+  document.querySelectorAll(`#${prefix}-q-${idx} .mt-opt`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitMiniTest() {
+  const l = currentLesson;
+  let correct = 0;
+  l.miniTest.forEach((q, i) => {
+    const fb = document.getElementById(`mt-fb-${i}`);
+    fb.classList.add('shown');
+    let isCorrect = false;
+    if (q.type === 'mc') {
+      const sel = document.querySelector(`#mt-q-${i} .mt-opt.selected`);
+      const val = sel ? sel.textContent : '';
+      isCorrect = val === q.answer;
+      document.querySelectorAll(`#mt-q-${i} .mt-opt`).forEach(o => {
+        if (o.textContent === q.answer) o.classList.add('correct');
+        else if (o.classList.contains('selected') && !isCorrect) o.classList.add('wrong');
+      });
+    } else {
+      const inp = document.getElementById(`mt-input-${i}`);
+      const val = inp ? inp.value : '';
+      isCorrect = normalise(val) === normalise(q.answer) || (q.alt||[]).some(a => normalise(val) === normalise(a));
+      if (inp) inp.classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+    if (isCorrect) { correct++; fb.style.color = 'var(--green)'; fb.textContent = '✓ Correct!'; }
+    else { fb.style.color = 'var(--red)'; fb.innerHTML = `✗ Answer: <strong>${q.answer}</strong>${q.explanation ? ' — ' + q.explanation : ''}`; }
+  });
+
+  const pct = Math.round((correct / l.miniTest.length) * 100);
+  const score = document.getElementById('mt-score-panel');
+  score.classList.add('shown');
+  score.innerHTML = `
+    <div class="big" style="color:${pct>=80?'var(--green)':pct>=50?'var(--orange)':'var(--red)'}">${pct}%</div>
+    <div class="msg">${correct}/${l.miniTest.length} correct — ${pct>=80?'Excellent! Moving on…':pct>=50?'Good effort. Review the red ones.':'Keep practising — the answers are shown above.'}</div>`;
+
+  progress[l.id] = {completed: true, testScore: pct, date: new Date().toISOString()};
+  saveProgress();
+
+  setTimeout(() => renderLessonSummary(), 1000);
+}
+
+function renderLessonSummary() {
+  const l = currentLesson;
+  const bar = document.querySelector('.lesson-progress-fill');
+  if (bar) bar.style.width = '100%';
+  const v = document.getElementById('lesson-view');
+
+  const hasCT = l.cumulativeTest;
+  const nextLesson = LESSONS.find(ll => ll.id === l.id + 1);
+
+  const div = document.createElement('div');
+  div.className = 'summary-box';
+  div.style.marginTop = '20px';
+  div.innerHTML = `
+    <h3>You can now say</h3>
+    <ul class="can-say-list">${(l.canSay||[]).map(s=>`<li>${s}</li>`).join('')}</ul>
+    <div class="btn-row" style="margin-top:18px">
+      ${hasCT ? `<button class="btn btn-warn" onclick="openCumulativeTest('${l.cumulativeTestId}')">📋 Cumulative Test</button>` : ''}
+      ${nextLesson ? `<button class="btn btn-primary" onclick="openLesson(${nextLesson.id})">Next Lesson →</button>` : ''}
+      <button class="btn btn-ghost" onclick="nav('dashboard')">Back to Course</button>
+    </div>`;
+  v.appendChild(div);
+  div.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CUMULATIVE TEST
+// ═══════════════════════════════════════════════════════════════
+function openCumulativeTest(ctId) {
+  const ct = CUMULATIVE_TESTS[ctId];
+  if (!ct) return;
+  const v = document.getElementById('lesson-view');
+  v.innerHTML = `
+    <button class="btn btn-ghost btn-sm" onclick="nav('dashboard')" style="margin-bottom:16px">← Dashboard</button>
+    <div class="cum-test-banner">
+      <div class="ct-icon">📋</div>
+      <div><h3>${ct.title}</h3><p>${ct.subtitle}</p></div>
+    </div>
+    <div class="mini-test">
+      <h3>Cumulative Review</h3>
+      <div class="mt-sub">${ct.questions.length} questions covering all previous lessons.</div>
+      ${ct.questions.map((q,i) => buildTestQHtml(q, i, 'ct')).join('')}
+      <div class="btn-row"><button class="btn btn-primary" onclick="submitCumulativeTest('${ctId}')">Submit</button></div>
+      <div class="mt-score" id="ct-score-panel"></div>
+    </div>`;
+}
+
+function submitCumulativeTest(ctId) {
+  const ct = CUMULATIVE_TESTS[ctId];
+  let correct = 0;
+  ct.questions.forEach((q,i) => {
+    const fb = document.getElementById(`ct-fb-${i}`);
+    fb.classList.add('shown');
+    let isCorrect = false;
+    if (q.type === 'mc') {
+      const sel = document.querySelector(`#ct-q-${i} .mt-opt.selected`);
+      isCorrect = sel && sel.textContent === q.answer;
+      document.querySelectorAll(`#ct-q-${i} .mt-opt`).forEach(o => {
+        if (o.textContent === q.answer) o.classList.add('correct');
+        else if (o.classList.contains('selected') && !isCorrect) o.classList.add('wrong');
+      });
+    } else {
+      const inp = document.getElementById(`ct-input-${i}`);
+      const val = inp ? inp.value : '';
+      isCorrect = normalise(val) === normalise(q.answer) || (q.alt||[]).some(a => normalise(val) === normalise(a));
+      if (inp) inp.classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+    if (isCorrect) { correct++; fb.style.color='var(--green)'; fb.textContent='✓ Correct!'; }
+    else { fb.style.color='var(--red)'; fb.innerHTML=`✗ Answer: <strong>${q.answer}</strong>${q.explanation?' — '+q.explanation:''}`; }
+  });
+  const pct = Math.round((correct/ct.questions.length)*100);
+  const sc = document.getElementById('ct-score-panel');
+  sc.classList.add('shown');
+  sc.innerHTML = `<div class="big" style="color:${pct>=80?'var(--green)':pct>=50?'var(--orange)':'var(--red)'}">${pct}%</div>
+    <div class="msg">${correct}/${ct.questions.length} — ${pct>=80?'Outstanding! Ready for the next module.':pct>=60?'Good — review the ones you missed.':'Spend time with the lessons before moving on.'}</div>
+    <div class="btn-row" style="justify-content:center;margin-top:14px"><button class="btn btn-ghost" onclick="nav('dashboard')">Back to Course</button></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// WORD BANK
+// ═══════════════════════════════════════════════════════════════
+let wbFilter = 'all';
+function renderWordbank(search) {
+  const s = (search || document.getElementById('wb-search-input')?.value || '').toLowerCase();
+  const v = document.getElementById('wordbank-view');
+  v.innerHTML = `
+    <div class="page-title">Word Bank</div>
+    <div class="page-sub">All words introduced in the course. Click any word to add it to your review queue.</div>
+    <input type="text" id="wb-search-input" class="wb-search" placeholder="Search words…" oninput="renderWordbank(this.value)" value="${s}">
+    <div class="wb-filters">
+      ${['all','verb','noun','adj','other'].map(f => `<div class="wb-filter ${wbFilter===f?'active':''}" onclick="wbFilter='${f}';renderWordbank()">${f==='all'?'All words':f+'s'}</div>`).join('')}
+    </div>
+    <div id="wb-list"></div>`;
+  const list = document.getElementById('wb-list');
+  const shown = WORDS.filter(w => {
+    const matchSearch = !s || w.es.toLowerCase().includes(s) || w.en.toLowerCase().includes(s);
+    return matchSearch;
+  });
+  if (!shown.length) { list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">No words found.</p>'; return; }
+  list.innerHTML = shown.map(w => `
+    <div class="word-card" onclick="addToReview('word','${w.es}');this.style.borderColor='var(--green)'">
+      <div class="wc-top">
+        <span class="wc-es">${w.es}</span>
+        <span class="wc-en">${w.en}</span>
+        <span class="wc-pron">${w.pron}</span>
+        <span class="wc-lesson">Lesson ${w.lesson}</span>
+      </div>
+      <div class="wc-example">e.g. ${w.example}</div>
+      ${w.notes ? `<div class="wc-notes">💡 ${w.notes}</div>` : ''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PATTERN BANK
+// ═══════════════════════════════════════════════════════════════
+function renderPatterns() {
+  const v = document.getElementById('patterns-view');
+  v.innerHTML = `
+    <div class="page-title">Pattern Bank</div>
+    <div class="page-sub">The sentence patterns that power your Spanish. Learn the pattern, use it forever.</div>
+    ${PATTERNS.map(p => `
+      <div class="pattern-card">
+        <div class="pc-bar" style="background:var(--blue)"></div>
+        <div class="pc-name">Pattern ${p.id}: ${p.name}</div>
+        <div class="pc-struct">${p.structure}</div>
+        <div class="pc-explain">${p.explain}</div>
+        <div class="pc-examples">
+          ${p.examples.map(e => `<div class="pc-ex-item"><span class="pc-es">${e.es}</span><span class="pc-en">${e.en}</span></div>`).join('')}
+        </div>
+        ${p.mistake ? `<div class="pc-mistake">⚠️ Common mistake: ${p.mistake}</div>` : ''}
+        <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Introduced in Lesson ${p.lesson}</div>
+      </div>`).join('')}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// REVIEW SYSTEM
+// ═══════════════════════════════════════════════════════════════
+let reviewIdx = 0;
+let reviewItems = [];
+let reviewAnswerShown = false;
+
+function renderReview() {
+  const v = document.getElementById('review-view');
+  reviewItems = reviewQueue.filter(r => r.nextDue <= Date.now() + 86400000);
+  if (!reviewItems.length) {
+    v.innerHTML = `<div class="page-title">Review</div>
+      <div class="page-sub">Items you've missed or added from the word bank will appear here.</div>
+      <div class="card" style="text-align:center;padding:32px">
+        <div style="font-size:2rem;margin-bottom:10px">✅</div>
+        <p>Nothing to review right now. Complete lessons and miss some answers to populate this queue.</p>
+        <button class="btn btn-ghost" style="margin-top:14px" onclick="nav('dashboard')">Back to Course</button>
+      </div>`;
+    return;
+  }
+  reviewIdx = 0;
+  v.innerHTML = `<div class="page-title">Review</div>
+    <div class="page-sub">${reviewItems.length} items to review.</div>
+    <div id="review-card-container"></div>`;
+  showReviewCard();
+}
+
+function showReviewCard() {
+  if (reviewIdx >= reviewItems.length) {
+    document.getElementById('review-card-container').innerHTML = `<div class="review-card"><p style="font-size:1.1rem">🎉 Review complete!</p><button class="btn btn-primary" style="margin-top:14px" onclick="nav('dashboard')">Back to Course</button></div>`;
+    return;
+  }
+  const item = reviewItems[reviewIdx];
+  let prompt = '', answer = '';
+  if (item.type === 'word') {
+    const w = WORDS.find(x => x.es === item.id);
+    if (!w) { reviewIdx++; showReviewCard(); return; }
+    prompt = w.es;
+    answer = `${w.en} — ${w.pron}<br><em>${w.example}</em>`;
+  } else {
+    prompt = item.id;
+    answer = item.id;
+  }
+  document.getElementById('review-card-container').innerHTML = `
+    <div class="review-card">
+      <p style="color:var(--muted);font-size:.82rem">What does this mean?</p>
+      <div class="rc-prompt">${prompt}</div>
+      <button class="btn btn-warn btn-sm" onclick="showReviewAnswer()">Show answer</button>
+      <div class="rc-answer" id="rc-answer">${answer}</div>
+      <div class="review-rating" id="rc-rating" style="display:none">
+        <button class="rr-btn rr-easy" onclick="rateReview('easy')">Easy ✓</button>
+        <button class="rr-btn rr-ok" onclick="rateReview('ok')">OK →</button>
+        <button class="rr-btn rr-hard" onclick="rateReview('hard')">Hard ✗</button>
+      </div>
+    </div>`;
+}
+
+function showReviewAnswer() {
+  document.getElementById('rc-answer').classList.add('shown');
+  document.getElementById('rc-rating').style.display = 'flex';
+}
+
+function rateReview(rating) {
+  const item = reviewItems[reviewIdx];
+  const qi = reviewQueue.find(r => r.type === item.type && r.id === item.id);
+  if (qi) {
+    const delays = {easy: 7*86400000, ok: 2*86400000, hard: 3600000};
+    qi.nextDue = Date.now() + delays[rating];
+    qi.streak = rating === 'easy' ? (qi.streak||0) + 1 : 0;
+  }
+  saveProgress();
+  reviewIdx++;
+  showReviewCard();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+nav('home');
+</script>
+</body>
+</html>
