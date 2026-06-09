@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish — Kelly</title>
+<style>
+  :root {
+    --red: #c0392b;
+    --yellow: #f39c12;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --purple: #8e44ad;
+    --teal: #16a085;
+    --orange: #e67e22;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #e0e0e0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, var(--red) 0%, #922b21 100%);
+    color: white; padding: 20px 32px; display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+  header h1 { font-size: 1.4rem; font-weight: 700; }
+  header p  { font-size: .85rem; opacity: .85; margin-top: 2px; }
+  .flag { font-size: 2rem; }
+  #back-btn {
+    margin-left: auto; background: rgba(255,255,255,.2); border: none; color: white;
+    padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: .9rem;
+    display: none; transition: background .2s;
+  }
+  #back-btn:hover { background: rgba(255,255,255,.35); }
+
+  /* ── Home grid ── */
+  #home { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+  #home h2 { font-size: 1.1rem; color: var(--muted); margin-bottom: 20px; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .test-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; cursor: pointer; transition: transform .15s, box-shadow .15s;
+    position: relative; overflow: hidden;
+  }
+  .test-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .test-card .num {
+    font-size: 2rem; font-weight: 800; opacity: .12; position: absolute;
+    right: 12px; top: 8px; line-height: 1;
+  }
+  .test-card .icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .test-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+  .test-card .meta { font-size: .78rem; color: var(--muted); }
+  .test-card .score-badge {
+    display: inline-block; margin-top: 10px; font-size: .75rem;
+    padding: 3px 8px; border-radius: 20px; font-weight: 600;
+  }
+  .color-bar { height: 4px; border-radius: 4px 4px 0 0; position: absolute; top: 0; left: 0; right: 0; }
+
+  /* ── Test view ── */
+  #test-view { display: none; max-width: 720px; margin: 0 auto; padding: 28px 20px; }
+  .test-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .test-title { flex: 1; }
+  .test-title h2 { font-size: 1.3rem; font-weight: 700; }
+  .test-title .subtitle { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+  .timer-box {
+    background: var(--text); color: white; padding: 8px 16px;
+    border-radius: 8px; font-size: 1.1rem; font-weight: 700; min-width: 70px; text-align: center;
+  }
+  .timer-box.warning { background: var(--orange); }
+
+  .section-label {
+    font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); margin: 24px 0 12px;
+  }
+
+  /* Questions */
+  .question { margin-bottom: 16px; }
+  .question .q-text { font-size: .95rem; margin-bottom: 6px; line-height: 1.5; }
+  .question input[type=text] {
+    border: 2px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    font-size: .95rem; width: 100%; outline: none; transition: border-color .2s;
+    background: white;
+  }
+  .question input[type=text]:focus { border-color: var(--blue); }
+  .question input.correct  { border-color: var(--green); background: #eafaf1; }
+  .question input.wrong    { border-color: var(--red);   background: #fdf2f2; }
+  .question .answer-hint   { font-size: .82rem; color: var(--green); margin-top: 4px; display: none; }
+  .question.revealed .answer-hint { display: block; }
+
+  /* Matching */
+  .match-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .match-row .q-text { min-width: 220px; font-size: .93rem; }
+  .match-row select {
+    flex: 1; min-width: 180px; border: 2px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; font-size: .93rem; outline: none; background: white;
+  }
+  .match-row select:focus { border-color: var(--blue); }
+  .match-row select.correct { border-color: var(--green); background: #eafaf1; }
+  .match-row select.wrong   { border-color: var(--red);   background: #fdf2f2; }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .btn {
+    padding: 11px 22px; border-radius: 9px; border: none; cursor: pointer;
+    font-size: .95rem; font-weight: 600; transition: opacity .15s, transform .1s;
+  }
+  .btn:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-primary   { background: var(--blue);  color: white; }
+  .btn-success   { background: var(--green); color: white; }
+  .btn-secondary { background: #ecf0f1; color: var(--text); }
+
+  /* Score panel */
+  #score-panel {
+    display: none; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; margin-top: 24px; text-align: center;
+  }
+  #score-panel .big-score { font-size: 3rem; font-weight: 800; line-height: 1; }
+  #score-panel .score-msg { font-size: 1rem; color: var(--muted); margin-top: 6px; }
+  #score-panel .score-detail { font-size: .9rem; margin-top: 14px; }
+
+  /* Progress bar (home) */
+  .overall-progress { margin-bottom: 28px; }
+  .overall-progress p { font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .prog-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .prog-fill  { height: 100%; background: linear-gradient(90deg, var(--red), var(--yellow)); border-radius: 4px; transition: width .4s; }
+
+  /* ── Nav tabs ── */
+  .nav-tabs {
+    display: flex; gap: 4px; margin-left: auto;
+  }
+  .nav-tab {
+    background: rgba(255,255,255,.15); border: none; color: white;
+    padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: .9rem;
+    font-weight: 600; transition: background .2s;
+  }
+  .nav-tab:hover   { background: rgba(255,255,255,.28); }
+  .nav-tab.active  { background: rgba(255,255,255,.35); }
+
+  /* ── Lessons ── */
+  #lessons-view { display: none; max-width: 860px; margin: 0 auto; padding: 32px 20px; }
+  #lessons-view h2 { font-size: 1.05rem; color: var(--muted); margin-bottom: 24px; font-weight: 500; }
+
+  .lesson-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 24px; overflow: hidden;
+  }
+  .lesson-card .lc-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px; cursor: pointer; user-select: none;
+  }
+  .lesson-card .lc-header h3 { font-size: 1.05rem; font-weight: 700; flex: 1; }
+  .lesson-card .lc-header .badge {
+    font-size: .75rem; padding: 3px 10px; border-radius: 20px; color: white; font-weight: 700;
+  }
+  .lesson-card .lc-header .chevron { font-size: .85rem; color: var(--muted); transition: transform .2s; }
+  .lesson-card.open .chevron { transform: rotate(90deg); }
+  .lesson-card .lc-body { display: none; padding: 0 20px 20px; }
+  .lesson-card.open .lc-body { display: block; }
+
+  .tip-box {
+    background: #fffbea; border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 16px; font-size: .9rem;
+  }
+  .tip-box strong { color: #a04000; }
+
+  .conj-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+    margin: 12px 0;
+  }
+  .conj-table { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); font-size: .88rem; }
+  .conj-table .ct-title {
+    padding: 8px 12px; font-weight: 700; font-size: .8rem; color: white; letter-spacing: .04em;
+  }
+  .conj-table table { width: 100%; border-collapse: collapse; }
+  .conj-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+  .conj-table tr:last-child td { border-bottom: none; }
+  .conj-table td:first-child { color: var(--muted); font-size: .82rem; width: 90px; }
+  .conj-table td:last-child { font-weight: 600; }
+  .conj-table .ending { color: var(--red); }
+
+  .formula {
+    background: #f0f4ff; border: 1px solid #c5d3f5; border-radius: 8px;
+    padding: 14px 18px; font-size: .95rem; margin: 12px 0; text-align: center;
+  }
+  .formula .f-parts { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--blue); }
+  .formula .f-example { font-size: .88rem; color: var(--muted); }
+
+  .examples-list { list-style: none; margin: 10px 0; }
+  .examples-list li {
+    display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border);
+    font-size: .9rem; align-items: baseline;
+  }
+  .examples-list li:last-child { border-bottom: none; }
+  .examples-list .es { font-weight: 700; flex: 1; }
+  .examples-list .en { color: var(--muted); font-size: .85rem; flex: 1; }
+
+  .signal-words {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0;
+  }
+  .sw-chip {
+    padding: 4px 12px; border-radius: 20px; font-size: .82rem; font-weight: 600;
+    border: 1.5px solid;
+  }
+
+  .tense-compare {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px; margin: 14px 0;
+  }
+  .tc-col { border-radius: 8px; padding: 14px; border: 1px solid var(--border); }
+  .tc-col h4 { font-size: .85rem; font-weight: 700; margin-bottom: 10px; }
+  .tc-col p  { font-size: .88rem; margin-bottom: 4px; }
+  .tc-col .sp { font-weight: 700; }
+  .tc-col .en { color: var(--muted); font-size: .82rem; }
+
+  /* ── Responsive ── */
+  @media (max-width: 500px) {
+    header { padding: 14px 16px; flex-wrap: wrap; }
+    .nav-tabs { order: 3; width: 100%; margin-left: 0; }
+    .nav-tab { flex: 1; text-align: center; }
+    #home, #test-view, #lessons-view { padding: 20px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="flag">🇪🇸</span>
+  <div>
+    <h1>Spanish Micro-Tests</h1>
+    <p>Kelly Wilkes · Level A1</p>
+  </div>
+  <div class="nav-tabs" id="main-nav">
+    <button class="nav-tab active" id="tab-tests"   onclick="showHome()">📝 Tests</button>
+    <button class="nav-tab"        id="tab-lessons" onclick="showLessons()">📚 Lessons</button>
+  </div>
+  <button id="back-btn" onclick="showHome()">← All Tests</button>
+</header>
+
+<!-- HOME -->
+<div id="home">
+  <div class="overall-progress">
+    <p id="prog-label">0 of 13 tests completed</p>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <h2>Pick a micro-test — each takes 3–5 minutes</h2>
+  <div class="grid" id="card-grid"></div>
+</div>
+
+<!-- LESSONS VIEW -->
+<div id="lessons-view">
+  <h2>Tap a lesson to expand it — use these as a quick cheat-sheet while you practise</h2>
+
+  <!-- ── LESSON 1: PRESENT TENSE ── -->
+  <div class="lesson-card" id="lc1">
+    <div class="lc-header" onclick="toggleLesson('lc1')">
+      <span style="font-size:1.4rem">🟢</span>
+      <h3>Present Tense — Tiempo Presente</h3>
+      <span class="badge" style="background:#27ae60">NOW</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+      <div class="tip-box">
+        <strong>When to use it:</strong> Actions that happen regularly, right now, or are generally true.<br>
+        <em>"I work in software."  "She reads every day."  "We sell products."</em>
+      </div>
+
+      <p style="font-size:.9rem;margin-bottom:12px;color:var(--muted)">Remove the <strong>-ar / -er / -ir</strong> ending, then add the ending for the right person:</p>
+
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#27ae60">-AR verbs &nbsp;·&nbsp; hablar, trabajar, estudiar</div>
+          <table>
+            <tr><td>yo</td><td>habl<span class="ending">o</span></td></tr>
+            <tr><td>tú</td><td>habl<span class="ending">as</span></td></tr>
+            <tr><td>él/ella/usted</td><td>habl<span class="ending">a</span></td></tr>
+            <tr><td>nosotros</td><td>habl<span class="ending">amos</span></td></tr>
+            <tr><td>ellos/ustedes</td><td>habl<span class="ending">an</span></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#2980b9">-ER verbs &nbsp;·&nbsp; comer, leer, vender</div>
+          <table>
+            <tr><td>yo</td><td>com<span class="ending">o</span></td></tr>
+            <tr><td>tú</td><td>com<span class="ending">es</span></td></tr>
+            <tr><td>él/ella/usted</td><td>com<span class="ending">e</span></td></tr>
+            <tr><td>nosotros</td><td>com<span class="ending">emos</span></td></tr>
+            <tr><td>ellos/ustedes</td><td>com<span class="ending">en</span></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#8e44ad">-IR verbs &nbsp;·&nbsp; vivir, escribir, recibir</div>
+          <table>
+            <tr><td>yo</td><td>viv<span class="ending">o</span></td></tr>
+            <tr><td>tú</td><td>viv<span class="ending">es</span></td></tr>
+            <tr><td>él/ella/usted</td><td>viv<span class="ending">e</span></td></tr>
+            <tr><td>nosotros</td><td>viv<span class="ending">imos</span></td></tr>
+            <tr><td>ellos/ustedes</td><td>viv<span class="ending">en</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <p style="font-size:.85rem;font-weight:700;margin:14px 0 6px;color:var(--muted)">SIGNAL WORDS — these usually mean present tense:</p>
+      <div class="signal-words">
+        <span class="sw-chip" style="color:#27ae60;border-color:#27ae60">todos los días</span>
+        <span class="sw-chip" style="color:#27ae60;border-color:#27ae60">siempre</span>
+        <span class="sw-chip" style="color:#27ae60;border-color:#27ae60">normalmente</span>
+        <span class="sw-chip" style="color:#27ae60;border-color:#27ae60">generalmente</span>
+        <span class="sw-chip" style="color:#27ae60;border-color:#27ae60">ahora</span>
+      </div>
+
+      <p style="font-size:.85rem;font-weight:700;margin:14px 0 6px;color:var(--muted)">EXAMPLES from your lessons:</p>
+      <ul class="examples-list">
+        <li><span class="es">Yo trabajo en marketing.</span><span class="en">I work in marketing.</span></li>
+        <li><span class="es">Ella presenta los resultados.</span><span class="en">She presents the results.</span></li>
+        <li><span class="es">Nosotros vendemos software.</span><span class="en">We sell software.</span></li>
+        <li><span class="es">Tú respondes el teléfono.</span><span class="en">You answer the phone.</span></li>
+        <li><span class="es">Ellos comparten la información.</span><span class="en">They share the information.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── LESSON 2: PRESENT CONTINUOUS ── -->
+  <div class="lesson-card" id="lc2">
+    <div class="lc-header" onclick="toggleLesson('lc2')">
+      <span style="font-size:1.4rem">▶️</span>
+      <h3>Present Continuous — Presente Continuo</h3>
+      <span class="badge" style="background:#2980b9">HAPPENING NOW</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+      <div class="tip-box">
+        <strong>When to use it:</strong> Something is happening <em>right at this moment</em> — you're in the middle of it.<br>
+        <em>"I am studying Spanish."  "She is working from home."</em>
+      </div>
+
+      <div class="formula">
+        <div class="f-parts">ESTAR (conjugated) &nbsp;+&nbsp; verb stem &nbsp;+&nbsp; <span style="color:var(--red)">-ando / -iendo</span></div>
+        <div class="f-example">Yo <strong>estoy</strong> trabaj<strong style="color:var(--red)">ando</strong> &nbsp;·&nbsp; Ella <strong>está</strong> escrib<strong style="color:var(--red)">iendo</strong></div>
+      </div>
+
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#2980b9">ESTAR — to be (right now)</div>
+          <table>
+            <tr><td>yo</td><td>estoy</td></tr>
+            <tr><td>tú</td><td>estás</td></tr>
+            <tr><td>él/ella/usted</td><td>está</td></tr>
+            <tr><td>nosotros</td><td>estamos</td></tr>
+            <tr><td>ellos/ustedes</td><td>están</td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#c0392b">Gerund endings (-ndo)</div>
+          <table>
+            <tr><td>-AR verbs</td><td>trabaj → trabaj<span class="ending">ando</span></td></tr>
+            <tr><td>-ER verbs</td><td>com → com<span class="ending">iendo</span></td></tr>
+            <tr><td>-IR verbs</td><td>escrib → escrib<span class="ending">iendo</span></td></tr>
+            <tr><td>leer (special)</td><td>le<span class="ending">yendo</span></td></tr>
+            <tr><td>corregir (special)</td><td>corrig<span class="ending">iendo</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="tip-box" style="border-color:#e74c3c;background:#fff0f0;margin-top:12px">
+        <strong>⚠️ Don't confuse:</strong><br>
+        <em>Yo <strong>trabajo</strong> en marketing</em> → I work in marketing (generally, always true)<br>
+        <em>Yo <strong>estoy trabajando</strong></em> → I am working (right now, at this moment)
+      </div>
+
+      <ul class="examples-list" style="margin-top:10px">
+        <li><span class="es">Yo estoy estudiando español.</span><span class="en">I am studying Spanish.</span></li>
+        <li><span class="es">Él está trabajando en casa.</span><span class="en">He is working from home.</span></li>
+        <li><span class="es">¿Qué estás haciendo?</span><span class="en">What are you doing?</span></li>
+        <li><span class="es">Ellas están presentando los resultados.</span><span class="en">They are presenting the results.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── LESSON 3: NEAR FUTURE ── -->
+  <div class="lesson-card" id="lc3">
+    <div class="lc-header" onclick="toggleLesson('lc3')">
+      <span style="font-size:1.4rem">🔮</span>
+      <h3>Near Future — Futuro Próximo</h3>
+      <span class="badge" style="background:#16a085">FUTURE</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+      <div class="tip-box">
+        <strong>When to use it:</strong> Something you're <em>going to do</em> — a plan or intention.<br>
+        <em>"I am going to study tonight."  "She is going to call the client."</em>
+      </div>
+
+      <div class="formula">
+        <div class="f-parts">IR (conjugated) &nbsp;+&nbsp; <span style="color:var(--red)">a</span> &nbsp;+&nbsp; infinitive (the -ar/-er/-ir form)</div>
+        <div class="f-example">Yo <strong>voy a</strong> estudiar &nbsp;·&nbsp; Ella <strong>va a</strong> presentar &nbsp;·&nbsp; Nosotros <strong>vamos a</strong> vender</div>
+      </div>
+
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#16a085">IR — to go</div>
+          <table>
+            <tr><td>yo</td><td>voy</td></tr>
+            <tr><td>tú</td><td>vas</td></tr>
+            <tr><td>él/ella/usted</td><td>va</td></tr>
+            <tr><td>nosotros</td><td>vamos</td></tr>
+            <tr><td>ellos/ustedes</td><td>van</td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#16a085">Then add "a" + infinitive</div>
+          <table>
+            <tr><td>yo</td><td>voy <span class="ending">a</span> trabajar</td></tr>
+            <tr><td>tú</td><td>vas <span class="ending">a</span> leer</td></tr>
+            <tr><td>él/ella</td><td>va <span class="ending">a</span> escribir</td></tr>
+            <tr><td>nosotros</td><td>vamos <span class="ending">a</span> vender</td></tr>
+            <tr><td>ellos</td><td>van <span class="ending">a</span> planear</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <p style="font-size:.85rem;font-weight:700;margin:14px 0 6px;color:var(--muted)">SIGNAL WORDS — these usually point to near future:</p>
+      <div class="signal-words">
+        <span class="sw-chip" style="color:#16a085;border-color:#16a085">mañana</span>
+        <span class="sw-chip" style="color:#16a085;border-color:#16a085">el viernes</span>
+        <span class="sw-chip" style="color:#16a085;border-color:#16a085">esta tarde</span>
+        <span class="sw-chip" style="color:#16a085;border-color:#16a085">la próxima semana</span>
+        <span class="sw-chip" style="color:#16a085;border-color:#16a085">esta noche</span>
+      </div>
+
+      <ul class="examples-list" style="margin-top:10px">
+        <li><span class="es">¿Qué vas a hacer el domingo?</span><span class="en">What are you going to do on Sunday?</span></li>
+        <li><span class="es">Yo voy a visitar a mis amigas el viernes.</span><span class="en">I'm going to visit my friends on Friday.</span></li>
+        <li><span class="es">Ustedes van a preparar el pronóstico financiero.</span><span class="en">You're going to prepare the financial forecast.</span></li>
+        <li><span class="es">Ella va a llamar al cliente mañana.</span><span class="en">She is going to call the client tomorrow.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── LESSON 4: PAST SIMPLE ── -->
+  <div class="lesson-card" id="lc4">
+    <div class="lc-header" onclick="toggleLesson('lc4')">
+      <span style="font-size:1.4rem">⏮️</span>
+      <h3>Past Simple — Pretérito Indefinido</h3>
+      <span class="badge" style="background:#c0392b">PAST</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+      <div class="tip-box">
+        <strong>When to use it:</strong> A completed action at a specific time in the past.<br>
+        <em>"Last week I read three books."  "Yesterday I worked ten hours."</em>
+      </div>
+
+      <p style="font-size:.9rem;margin-bottom:12px;color:var(--muted)">Remove the <strong>-ar / -er / -ir</strong> ending, then add past endings. Note the written accents!</p>
+
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#c0392b">-AR past &nbsp;·&nbsp; trabajar → trabaj-</div>
+          <table>
+            <tr><td>yo</td><td>trabaj<span class="ending">é</span> ← accent!</td></tr>
+            <tr><td>tú</td><td>trabaj<span class="ending">aste</span></td></tr>
+            <tr><td>él/ella/usted</td><td>trabaj<span class="ending">ó</span> ← accent!</td></tr>
+            <tr><td>nosotros</td><td>trabaj<span class="ending">amos</span></td></tr>
+            <tr><td>ellos/ustedes</td><td>trabaj<span class="ending">aron</span></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#c0392b">-ER/-IR past &nbsp;·&nbsp; comer → com-</div>
+          <table>
+            <tr><td>yo</td><td>com<span class="ending">í</span> ← accent!</td></tr>
+            <tr><td>tú</td><td>com<span class="ending">iste</span></td></tr>
+            <tr><td>él/ella/usted</td><td>com<span class="ending">ió</span> ← accent!</td></tr>
+            <tr><td>nosotros</td><td>com<span class="ending">imos</span></td></tr>
+            <tr><td>ellos/ustedes</td><td>com<span class="ending">ieron</span></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#922b21">Special past forms (from your lessons)</div>
+          <table>
+            <tr><td>leer (yo)</td><td>le<span class="ending">í</span></td></tr>
+            <tr><td>leer (él)</td><td>le<span class="ending">yó</span></td></tr>
+            <tr><td>leer (ellos)</td><td>le<span class="ending">yeron</span></td></tr>
+            <tr><td>corregir (yo)</td><td>correg<span class="ending">í</span></td></tr>
+            <tr><td>corregir (él)</td><td>corrig<span class="ending">ió</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <p style="font-size:.85rem;font-weight:700;margin:14px 0 6px;color:var(--muted)">SIGNAL WORDS — these usually mean past simple:</p>
+      <div class="signal-words">
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">ayer</span>
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">la semana pasada</span>
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">hace dos horas</span>
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">hace dos semanas</span>
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">en 2022</span>
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">en febrero</span>
+        <span class="sw-chip" style="color:#c0392b;border-color:#c0392b">el año pasado</span>
+      </div>
+
+      <ul class="examples-list" style="margin-top:10px">
+        <li><span class="es">Ayer trabajé diez horas.</span><span class="en">Yesterday I worked ten hours.</span></li>
+        <li><span class="es">La semana pasada leí tres libros.</span><span class="en">Last week I read three books.</span></li>
+        <li><span class="es">Yo viajé a Chile por primera vez en 2023.</span><span class="en">I travelled to Chile for the first time in 2023.</span></li>
+        <li><span class="es">Hace dos horas corregí el informe.</span><span class="en">I corrected the report two hours ago.</span></li>
+        <li><span class="es">Mi papá y yo cenamos comida tailandesa.</span><span class="en">My dad and I had Thai food for dinner.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── LESSON 5: SIDE BY SIDE COMPARISON ── -->
+  <div class="lesson-card" id="lc5">
+    <div class="lc-header" onclick="toggleLesson('lc5')">
+      <span style="font-size:1.4rem">⚖️</span>
+      <h3>Quick Comparison — All Four Together</h3>
+      <span class="badge" style="background:#e67e22">CHEAT SHEET</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+      <div class="tip-box">
+        <strong>The one-sentence rule:</strong> Ask yourself — <em>did it finish? is it happening now? is it planned?</em>
+      </div>
+
+      <div class="tense-compare">
+        <div class="tc-col" style="border-color:#27ae60;border-top:4px solid #27ae60">
+          <h4 style="color:#27ae60">🟢 Present Simple</h4>
+          <p class="sp">Yo trabajo.</p><p class="en">I work. (always / regularly)</p>
+          <p class="sp">Ella vende.</p><p class="en">She sells. (her job)</p>
+          <hr style="margin:8px 0;border-color:var(--border)">
+          <p style="font-size:.8rem;color:var(--muted)">Use for: habits, facts, regular actions</p>
+        </div>
+        <div class="tc-col" style="border-color:#2980b9;border-top:4px solid #2980b9">
+          <h4 style="color:#2980b9">▶️ Present Continuous</h4>
+          <p class="sp">Yo estoy trabajando.</p><p class="en">I am working. (right now)</p>
+          <p class="sp">Ella está vendiendo.</p><p class="en">She is selling. (at this moment)</p>
+          <hr style="margin:8px 0;border-color:var(--border)">
+          <p style="font-size:.8rem;color:var(--muted)">Use for: actions in progress right now</p>
+        </div>
+        <div class="tc-col" style="border-color:#16a085;border-top:4px solid #16a085">
+          <h4 style="color:#16a085">🔮 Near Future</h4>
+          <p class="sp">Yo voy a trabajar.</p><p class="en">I am going to work.</p>
+          <p class="sp">Ella va a vender.</p><p class="en">She is going to sell.</p>
+          <hr style="margin:8px 0;border-color:var(--border)">
+          <p style="font-size:.8rem;color:var(--muted)">Use for: plans and intentions</p>
+        </div>
+        <div class="tc-col" style="border-color:#c0392b;border-top:4px solid #c0392b">
+          <h4 style="color:#c0392b">⏮️ Past Simple</h4>
+          <p class="sp">Yo trabajé.</p><p class="en">I worked. (done, finished)</p>
+          <p class="sp">Ella vendió.</p><p class="en">She sold. (completed)</p>
+          <hr style="margin:8px 0;border-color:var(--border)">
+          <p style="font-size:.8rem;color:var(--muted)">Use for: completed past actions</p>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:16px">
+        <strong>Same verb, four tenses — trabajar (to work):</strong><br><br>
+        <em>Yo <strong>trabajo</strong> en marketing.</em> → I work in marketing. (always true)<br>
+        <em>Yo <strong>estoy trabajando</strong> ahora.</em> → I am working right now.<br>
+        <em>Yo <strong>voy a trabajar</strong> mañana.</em> → I am going to work tomorrow.<br>
+        <em>Yo <strong>trabajé</strong> ayer.</em> → I worked yesterday.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LESSON 6: NUMBERS ── -->
+  <div class="lesson-card" id="lc6">
+    <div class="lc-header" onclick="toggleLesson('lc6')">
+      <span style="font-size:1.4rem">🔢</span>
+      <h3>Numbers — Los Números</h3>
+      <span class="badge" style="background:#e67e22">NUMBERS</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+
+      <div class="tip-box">
+        <strong>Key idea:</strong> Spanish numbers are built in layers — learn the tens, then just add the units.
+        <em>"43" = cuarenta (40) + y + tres (3) = cuarenta y tres.</em>
+      </div>
+
+      <!-- 1–20 -->
+      <p class="section-label" style="margin-top:0">1 – 20 (learn these by heart)</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:16px">
+        <div class="conj-table"><table>
+          <tr><td>1</td><td><b>uno</b></td></tr>
+          <tr><td>2</td><td><b>dos</b></td></tr>
+          <tr><td>3</td><td><b>tres</b></td></tr>
+          <tr><td>4</td><td><b>cuatro</b></td></tr>
+          <tr><td>5</td><td><b>cinco</b></td></tr>
+        </table></div>
+        <div class="conj-table"><table>
+          <tr><td>6</td><td><b>seis</b></td></tr>
+          <tr><td>7</td><td><b>siete</b></td></tr>
+          <tr><td>8</td><td><b>ocho</b></td></tr>
+          <tr><td>9</td><td><b>nueve</b></td></tr>
+          <tr><td>10</td><td><b>diez</b></td></tr>
+        </table></div>
+        <div class="conj-table"><table>
+          <tr><td>11</td><td><b>once</b></td></tr>
+          <tr><td>12</td><td><b>doce</b></td></tr>
+          <tr><td>13</td><td><b>trece</b></td></tr>
+          <tr><td>14</td><td><b>catorce</b></td></tr>
+          <tr><td>15</td><td><b>quince</b></td></tr>
+        </table></div>
+        <div class="conj-table"><table>
+          <tr><td>16</td><td><b>dieciséis</b></td></tr>
+          <tr><td>17</td><td><b>diecisiete</b></td></tr>
+          <tr><td>18</td><td><b>dieciocho</b></td></tr>
+          <tr><td>19</td><td><b>diecinueve</b></td></tr>
+          <tr><td>20</td><td><b>veinte</b></td></tr>
+        </table></div>
+      </div>
+
+      <!-- 21–29 special -->
+      <div class="tip-box" style="border-color:#2980b9;background:#f0f6ff">
+        <strong>21–29 are one word:</strong> veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve.<br>
+        From 30 onwards it's always <strong>treinta y uno</strong>, <strong>treinta y dos</strong>, etc.
+      </div>
+
+      <!-- Tens -->
+      <p class="section-label">Tens — Las Decenas</p>
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#e67e22">The tens</div>
+          <table>
+            <tr><td>20</td><td><b>veinte</b></td></tr>
+            <tr><td>30</td><td><b>treinta</b></td></tr>
+            <tr><td>40</td><td><b>cuarenta</b></td></tr>
+            <tr><td>50</td><td><b>cincuenta</b></td></tr>
+            <tr><td>60</td><td><b>sesenta</b></td></tr>
+            <tr><td>70</td><td><b>setenta</b></td></tr>
+            <tr><td>80</td><td><b>ochenta</b></td></tr>
+            <tr><td>90</td><td><b>noventa</b></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#e67e22">Building with tens: tens + y + unit</div>
+          <table>
+            <tr><td>31</td><td>treinta <span class="ending">y uno</span></td></tr>
+            <tr><td>42</td><td>cuarenta <span class="ending">y dos</span></td></tr>
+            <tr><td>54</td><td>cincuenta <span class="ending">y cuatro</span></td></tr>
+            <tr><td>63</td><td>sesenta <span class="ending">y tres</span></td></tr>
+            <tr><td>77</td><td>setenta <span class="ending">y siete</span></td></tr>
+            <tr><td>85</td><td>ochenta <span class="ending">y cinco</span></td></tr>
+            <tr><td>99</td><td>noventa <span class="ending">y nueve</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Hundreds -->
+      <p class="section-label">Hundreds — Las Centenas</p>
+      <div class="tip-box" style="border-color:#8e44ad;background:#f8f0ff">
+        <strong>100 = cien</strong> on its own. But 101+ = <strong>ciento</strong> + number.<br>
+        200–900 change form entirely — learn them as a set. They also change gender: <em>doscien<strong>tos</strong> euros</em> but <em>doscien<strong>tas</strong> personas</em>.
+      </div>
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#8e44ad">Hundreds</div>
+          <table>
+            <tr><td>100</td><td><b>cien</b> (exactly 100) / <b>ciento</b> (100+)</td></tr>
+            <tr><td>200</td><td><b>doscientos/as</b></td></tr>
+            <tr><td>300</td><td><b>trescientos/as</b></td></tr>
+            <tr><td>400</td><td><b>cuatrocientos/as</b></td></tr>
+            <tr><td>500</td><td><b>quinientos/as</b> ⚠️ irregular!</td></tr>
+            <tr><td>600</td><td><b>seiscientos/as</b></td></tr>
+            <tr><td>700</td><td><b>setecientos/as</b> ⚠️ irregular!</td></tr>
+            <tr><td>800</td><td><b>ochocientos/as</b></td></tr>
+            <tr><td>900</td><td><b>novecientos/as</b> ⚠️ irregular!</td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#8e44ad">Building with hundreds</div>
+          <table>
+            <tr><td>101</td><td>ciento <span class="ending">uno</span></td></tr>
+            <tr><td>250</td><td>doscientos <span class="ending">cincuenta</span></td></tr>
+            <tr><td>375</td><td>trescientos <span class="ending">setenta y cinco</span></td></tr>
+            <tr><td>500</td><td>quinientos</td></tr>
+            <tr><td>842</td><td>ochocientos <span class="ending">cuarenta y dos</span></td></tr>
+            <tr><td>999</td><td>novecientos <span class="ending">noventa y nueve</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Thousands -->
+      <p class="section-label">Thousands — Los Miles</p>
+      <div class="tip-box" style="border-color:#c0392b;background:#fff0f0">
+        <strong>1,000 = mil</strong> — never "un mil". For 2,000+ just put the number in front: <em>dos mil, tres mil…</em><br>
+        For millions: <strong>un millón</strong>, <strong>dos millones</strong> (note the plural). When followed by a noun, add <em>de</em>: <em>un millón <strong>de</strong> personas</em>.
+      </div>
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#c0392b">Thousands</div>
+          <table>
+            <tr><td>1,000</td><td><b>mil</b></td></tr>
+            <tr><td>2,000</td><td><b>dos mil</b></td></tr>
+            <tr><td>3,000</td><td><b>tres mil</b></td></tr>
+            <tr><td>10,000</td><td><b>diez mil</b></td></tr>
+            <tr><td>40,000</td><td><b>cuarenta mil</b></td></tr>
+            <tr><td>100,000</td><td><b>cien mil</b></td></tr>
+            <tr><td>300,000</td><td><b>trescientos mil</b></td></tr>
+            <tr><td>1,000,000</td><td><b>un millón</b></td></tr>
+            <tr><td>2,000,000</td><td><b>dos millones</b></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#c0392b">Real examples from your lessons</div>
+          <table>
+            <tr><td>1986</td><td>mil novecientos ochenta y seis</td></tr>
+            <tr><td>2008</td><td>dos mil ocho</td></tr>
+            <tr><td>2010</td><td>dos mil diez</td></tr>
+            <tr><td>2022</td><td>dos mil veintidós</td></tr>
+            <tr><td>2023</td><td>dos mil veintitrés</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="formula" style="margin-top:14px">
+        <div class="f-parts">Full number formula: thousands · hundreds · tens · units</div>
+        <div class="f-example">3,542 → tres mil · quinientos · cuarenta · y dos → <strong>tres mil quinientos cuarenta y dos</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── LESSON 7: DAYS & MONTHS ── -->
+  <div class="lesson-card" id="lc7">
+    <div class="lc-header" onclick="toggleLesson('lc7')">
+      <span style="font-size:1.4rem">📅</span>
+      <h3>Days, Months & Dates — Días, Meses y Fechas</h3>
+      <span class="badge" style="background:#2980b9">CALENDAR</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="lc-body">
+
+      <div class="tip-box">
+        <strong>Key rules:</strong> Days and months are <em>not</em> capitalised in Spanish. The week starts on Monday. Dates use <em>el + number + de + month</em>.
+      </div>
+
+      <!-- Days -->
+      <p class="section-label" style="margin-top:0">Days of the Week — Los Días de la Semana</p>
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#2980b9">Days</div>
+          <table>
+            <tr><td>Monday</td><td><b>lunes</b></td></tr>
+            <tr><td>Tuesday</td><td><b>martes</b></td></tr>
+            <tr><td>Wednesday</td><td><b>miércoles</b></td></tr>
+            <tr><td>Thursday</td><td><b>jueves</b></td></tr>
+            <tr><td>Friday</td><td><b>viernes</b></td></tr>
+            <tr><td>Saturday</td><td><b>sábado</b></td></tr>
+            <tr><td>Sunday</td><td><b>domingo</b></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#2980b9">Using days in sentences</div>
+          <table>
+            <tr><td>on Monday</td><td><span class="ending">el</span> lunes</td></tr>
+            <tr><td>on Fridays (always)</td><td><span class="ending">los</span> viernes</td></tr>
+            <tr><td>last Monday</td><td><span class="ending">el</span> lunes pasado</td></tr>
+            <tr><td>next Tuesday</td><td><span class="ending">el</span> martes que viene</td></tr>
+            <tr><td>every weekend</td><td><span class="ending">todos los</span> fines de semana</td></tr>
+            <tr><td>today</td><td>hoy</td></tr>
+            <tr><td>yesterday</td><td>ayer</td></tr>
+            <tr><td>tomorrow</td><td>mañana</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="tip-box" style="border-color:#2980b9;background:#f0f6ff;margin-top:4px">
+        <strong>Memory trick:</strong> lunes → luna (moon) · martes → Marte (Mars) · miércoles → Mercurio (Mercury) · jueves → Júpiter · viernes → Venus. The planets!
+      </div>
+
+      <!-- Months -->
+      <p class="section-label">Months of the Year — Los Meses del Año</p>
+      <div class="conj-grid">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#27ae60">Months</div>
+          <table>
+            <tr><td>January</td><td><b>enero</b></td></tr>
+            <tr><td>February</td><td><b>febrero</b></td></tr>
+            <tr><td>March</td><td><b>marzo</b></td></tr>
+            <tr><td>April</td><td><b>abril</b></td></tr>
+            <tr><td>May</td><td><b>mayo</b></td></tr>
+            <tr><td>June</td><td><b>junio</b></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#27ae60">Months (cont.)</div>
+          <table>
+            <tr><td>July</td><td><b>julio</b></td></tr>
+            <tr><td>August</td><td><b>agosto</b></td></tr>
+            <tr><td>September</td><td><b>septiembre</b></td></tr>
+            <tr><td>October</td><td><b>octubre</b></td></tr>
+            <tr><td>November</td><td><b>noviembre</b></td></tr>
+            <tr><td>December</td><td><b>diciembre</b></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#27ae60">Using months in sentences</div>
+          <table>
+            <tr><td>in January</td><td><span class="ending">en</span> enero</td></tr>
+            <tr><td>in March</td><td><span class="ending">en</span> marzo</td></tr>
+            <tr><td>last June</td><td><span class="ending">en</span> junio pasado</td></tr>
+            <tr><td>next August</td><td><span class="ending">en</span> agosto que viene</td></tr>
+            <tr><td>every December</td><td><span class="ending">todos los</span> diciembres</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <p class="section-label">Saying Dates — Las Fechas</p>
+      <div class="formula">
+        <div class="f-parts">Hoy es &nbsp;<span style="color:var(--red)">el [day number] de [month]</span>&nbsp; de [year]</div>
+        <div class="f-example">Hoy es el <strong>8 de junio</strong> de 2026 &nbsp;·&nbsp; Today is the 8th of June 2026</div>
+      </div>
+
+      <div class="tip-box" style="border-color:#e67e22;background:#fffbf0;margin-top:4px">
+        <strong>Exception — the 1st:</strong> Use <em>el <strong>primero</strong></em> for the first of the month, not "el uno".<br>
+        <em>Yo nací el primero de diciembre.</em> → I was born on the 1st of December.
+      </div>
+
+      <div class="conj-grid" style="margin-top:12px">
+        <div class="conj-table">
+          <div class="ct-title" style="background:#e67e22">Date sentence patterns</div>
+          <table>
+            <tr><td>Today is…</td><td>Hoy es <span class="ending">lunes, 8 de junio</span></td></tr>
+            <tr><td>When were you born?</td><td>¿Cuándo naciste?</td></tr>
+            <tr><td>I was born on…</td><td>Yo nací <span class="ending">el 15 de julio de 1986</span></td></tr>
+            <tr><td>My son was born on…</td><td>Mi hijo nació <span class="ending">el 13 de septiembre</span></td></tr>
+            <tr><td>The meeting is on…</td><td>La reunión es <span class="ending">el jueves</span></td></tr>
+          </table>
+        </div>
+        <div class="conj-table">
+          <div class="ct-title" style="background:#e67e22">Seasons — Las Estaciones</div>
+          <table>
+            <tr><td>spring</td><td><b>la primavera</b></td></tr>
+            <tr><td>summer</td><td><b>el verano</b></td></tr>
+            <tr><td>autumn/fall</td><td><b>el otoño</b></td></tr>
+            <tr><td>winter</td><td><b>el invierno</b></td></tr>
+            <tr><td>in summer</td><td>en verano</td></tr>
+            <tr><td>in winter</td><td>en invierno</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <ul class="examples-list" style="margin-top:14px">
+        <li><span class="es">Hoy es jueves 4 de junio.</span><span class="en">Today is Thursday 4th of June.</span></li>
+        <li><span class="es">Yo nací el 15 de julio de 1986.</span><span class="en">I was born on the 15th of July 1986.</span></li>
+        <li><span class="es">Mi primer hijo nació el 13 de septiembre de 2008.</span><span class="en">My first son was born on 13th September 2008.</span></li>
+        <li><span class="es">En verano, caminamos por la playa.</span><span class="en">In summer, we walk on the beach.</span></li>
+        <li><span class="es">La reunión es el lunes a las 10 de la mañana.</span><span class="en">The meeting is on Monday at 10 in the morning.</span></li>
+      </ul>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- TEST VIEW -->
+<div id="test-view">
+  <div class="test-header">
+    <div class="test-title">
+      <h2 id="tv-title"></h2>
+      <div class="subtitle" id="tv-subtitle"></div>
+    </div>
+    <div class="timer-box" id="timer">5:00</div>
+  </div>
+  <div id="tv-body"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="check-btn" onclick="checkAnswers()">Check Answers</button>
+    <button class="btn btn-secondary" onclick="resetTest()">Reset</button>
+  </div>
+  <div id="score-panel">
+    <div class="big-score" id="sp-score"></div>
+    <div class="score-msg" id="sp-msg"></div>
+    <div class="score-detail" id="sp-detail"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════
+const TESTS = [
+  {
+    id: 1, title: 'Everyday Verbs', icon: '📝', color: '#2980b9', time: 4,
+    subtitle: 'Core action verbs from your first lessons',
+    sections: [
+      {
+        type: 'match',
+        label: 'Part A — Match the verb',
+        items: [
+          { q: 'pensar',   options: ['to swim','to rest','to think','to hug','to cook','to have dinner'], answer: 'to think' },
+          { q: 'nadar',    options: ['to swim','to rest','to think','to hug','to cook','to have dinner'], answer: 'to swim' },
+          { q: 'descansar',options: ['to swim','to rest','to think','to hug','to cook','to have dinner'], answer: 'to rest' },
+          { q: 'cocinar',  options: ['to swim','to rest','to think','to hug','to cook','to have dinner'], answer: 'to cook' },
+          { q: 'abrazar',  options: ['to swim','to rest','to think','to hug','to cook','to have dinner'], answer: 'to hug' },
+          { q: 'cenar',    options: ['to swim','to rest','to think','to hug','to cook','to have dinner'], answer: 'to have dinner' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Fill in the blank',
+        items: [
+          { q: 'Yo ________ (to read) un libro.',           answer: 'leo' },
+          { q: 'Ella ________ (to sing) muy bien.',         answer: 'canta' },
+          { q: 'Nosotros ________ (to pay) la cuenta.',     answer: 'pagamos' },
+          { q: 'Tú ________ (to shower) por la mañana.',   answer: 'te duchas', alt: ['duchas'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 2, title: 'Present Tense — AR', icon: '🔤', color: '#27ae60', time: 5,
+    subtitle: 'Regular -AR verb conjugation',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Conjugate the verb',
+        items: [
+          { q: 'yo ________ (trabajar)',   answer: 'trabajo' },
+          { q: 'tú ________ (estudiar)',   answer: 'estudias' },
+          { q: 'ella ________ (hablar)',   answer: 'habla' },
+          { q: 'nosotros ________ (usar)', answer: 'usamos' },
+          { q: 'ustedes ________ (diseñar)',answer: 'diseñan' },
+          { q: 'ellos ________ (organizar)',answer: 'organizan' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Translate to Spanish',
+        items: [
+          { q: 'I work in marketing.',       answer: 'yo trabajo en marketing', alt: ['trabajo en marketing'] },
+          { q: 'She presents the results.',  answer: 'ella presenta los resultados', alt: ['presenta los resultados'] },
+          { q: 'We use software.',           answer: 'nosotros usamos software', alt: ['usamos software'] },
+          { q: 'You speak with clients.',    answer: 'tú hablas con clientes', alt: ['hablas con clientes'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 3, title: 'Present Tense — ER/IR', icon: '📖', color: '#8e44ad', time: 5,
+    subtitle: 'Regular -ER and -IR verb conjugation',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Conjugate the verb',
+        items: [
+          { q: 'yo ________ (aprender)',    answer: 'aprendo' },
+          { q: 'tú ________ (leer)',        answer: 'lees' },
+          { q: 'ella ________ (vender)',    answer: 'vende' },
+          { q: 'nosotros ________ (escribir)', answer: 'escribimos' },
+          { q: 'ustedes ________ (compartir)', answer: 'comparten' },
+          { q: 'ellos ________ (recibir)',  answer: 'reciben' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Correct the verb (rewrite correctly)',
+        items: [
+          { q: 'Nosotros compartes la información. → fix the verb:', answer: 'compartimos' },
+          { q: 'Tú aprendo rápido. → fix the verb:', answer: 'aprendes' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 4, title: 'Work & Tech Vocabulary', icon: '💼', color: '#e67e22', time: 4,
+    subtitle: 'Software, marketing, and business terms',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Translate to English',
+        items: [
+          { q: 'el equipo →',           answer: 'the team', alt: ['team'] },
+          { q: 'las redes sociales →',  answer: 'social media' },
+          { q: 'el usuario →',          answer: 'the user', alt: ['user'] },
+          { q: 'la campaña →',          answer: 'the campaign', alt: ['campaign'] },
+          { q: 'el desarrollador →',    answer: 'the developer', alt: ['developer'] },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Fill in the correct Spanish word',
+        items: [
+          { q: 'Vendemos ________ (products) digitales.',   answer: 'productos' },
+          { q: 'El ________ (client) usa la aplicación.',  answer: 'cliente' },
+          { q: 'Ella organiza el ________ (project).',     answer: 'proyecto' },
+          { q: 'Nosotros diseñamos la ________ (brand).',  answer: 'marca' },
+          { q: 'Yo uso ________ (software) todos los días.', answer: 'software' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 5, title: 'Near Future', icon: '🔮', color: '#16a085', time: 4,
+    subtitle: 'Ir a + infinitive — futuro próximo',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Complete with ir a + infinitive',
+        items: [
+          { q: 'Yo ________ estudiar español mañana.',                answer: 'voy a' },
+          { q: 'Ella ________ presentar los resultados el viernes.',  answer: 'va a' },
+          { q: 'Nosotros ________ vender el producto nuevo.',         answer: 'vamos a' },
+          { q: 'Tú ________ leer el documento esta tarde.',           answer: 'vas a' },
+          { q: 'Ellos ________ organizar el horario del equipo.',     answer: 'van a' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Translate to Spanish',
+        items: [
+          { q: 'I am going to work from home tomorrow.',    answer: 'yo voy a trabajar desde casa mañana', alt: ['voy a trabajar desde casa mañana'] },
+          { q: 'She is going to call the client.',          answer: 'ella va a llamar al cliente', alt: ['va a llamar al cliente'] },
+          { q: 'What are you going to do on Sunday?',       answer: '¿qué vas a hacer el domingo?', alt: ['que vas a hacer el domingo'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 6, title: 'Past Simple', icon: '⏮️', color: '#c0392b', time: 5,
+    subtitle: 'Pretérito indefinido — completed actions',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Conjugate in the past tense',
+        items: [
+          { q: 'yo ________ (trabajar)',   answer: 'trabajé' },
+          { q: 'ella ________ (leer)',     answer: 'leyó' },
+          { q: 'nosotros ________ (corregir)', answer: 'corregimos' },
+          { q: 'tú ________ (caminar)',    answer: 'caminaste' },
+          { q: 'ellos ________ (recibir)', answer: 'recibieron' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Add a time expression',
+        items: [
+          { q: '________, viajé a Chile.  (2 weeks ago)',     answer: 'hace dos semanas' },
+          { q: '________, leí tres libros.  (last week)',     answer: 'la semana pasada' },
+          { q: '________, corregí el informe.  (2 hours ago)',answer: 'hace dos horas' },
+          { q: '________, caminamos por la playa.  (in summer)', answer: 'en verano' },
+          { q: '________, mis amigos visitaron México.  (in 2022)', answer: 'en 2022' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 7, title: 'Present Continuous', icon: '▶️', color: '#2980b9', time: 4,
+    subtitle: 'Estar + gerundio — what is happening now',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Form the gerund (-ndo)',
+        items: [
+          { q: 'caminar →', answer: 'caminando' },
+          { q: 'leer →',    answer: 'leyendo' },
+          { q: 'corregir →',answer: 'corrigiendo' },
+          { q: 'trabajar →',answer: 'trabajando' },
+          { q: 'escribir →',answer: 'escribiendo' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Write the full sentence in present continuous',
+        items: [
+          { q: 'yo / estudiar español →',             answer: 'yo estoy estudiando español', alt: ['estoy estudiando español'] },
+          { q: 'él / trabajar en casa →',             answer: 'él está trabajando en casa', alt: ['el esta trabajando en casa','está trabajando en casa'] },
+          { q: 'nosotros / corregir el documento →',  answer: 'nosotros estamos corrigiendo el documento', alt: ['estamos corrigiendo el documento'] },
+          { q: 'tú / leer el correo →',               answer: 'tú estás leyendo el correo', alt: ['tu estas leyendo el correo','estás leyendo el correo'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 8, title: 'Formal vs Semi-formal', icon: '✉️', color: '#27ae60', time: 4,
+    subtitle: 'Emails, letters, greetings & closings',
+    sections: [
+      {
+        type: 'match',
+        label: 'Part A — Formal (F) or Semi-formal (SF)?',
+        items: [
+          { q: '"Estimado señor López:"',                    options: ['F','SF'], answer: 'F' },
+          { q: '"Hola Ana,"',                                options: ['F','SF'], answer: 'SF' },
+          { q: '"Atentamente,"',                             options: ['F','SF'], answer: 'F' },
+          { q: '"Espero que estés bien."',                   options: ['F','SF'], answer: 'SF' },
+          { q: '"Le escribo para solicitar información."',   options: ['F','SF'], answer: 'F' },
+          { q: '"Gracias por tu ayuda."',                    options: ['F','SF'], answer: 'SF' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Fill in the correct phrase',
+        items: [
+          { q: 'Formal opening to Mr García: "________ señor García:"', answer: 'estimado', alt: ['Estimado'] },
+          { q: 'Formal closing: "________,"',                           answer: 'atentamente', alt: ['Atentamente'] },
+          { q: 'Formal phrase "I am writing to": "________ a usted para…"', answer: 'me dirijo', alt: ['Me dirijo'] },
+          { q: 'Semi-formal: "I hope you are well": "________ que estés bien."', answer: 'espero', alt: ['Espero'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 9, title: 'Nationalities', icon: '🌍', color: '#8e44ad', time: 3,
+    subtitle: 'Masculine & feminine nationality words',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Give the correct nationality form',
+        items: [
+          { q: 'A woman from Mexico:',    answer: 'mexicana' },
+          { q: 'A man from Colombia:',    answer: 'colombiano' },
+          { q: 'A woman from Australia:', answer: 'australiana' },
+          { q: 'A man from Brazil:',      answer: 'brasileño' },
+          { q: 'A man from Argentina:',   answer: 'argentino' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Answer in Spanish',
+        items: [
+          { q: '¿Cuál es tu nacionalidad?',              answer: 'soy australiana', alt: ['australiana'] },
+          { q: '¿De dónde eres?',                        answer: 'soy de australia', alt: ['de australia'] },
+          { q: '"British" masculine form →',             answer: 'británico' },
+          { q: 'Plural of "australiana" →',              answer: 'australianas' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 10, title: 'Numbers, Dates & Days', icon: '🔢', color: '#e67e22', time: 5,
+    subtitle: 'Numbers 11–1,000,000 · days · months · dates',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Write the number in Spanish',
+        items: [
+          { q: '15 →',        answer: 'quince' },
+          { q: '22 →',        answer: 'veintidós', alt: ['veintidos'] },
+          { q: '50 →',        answer: 'cincuenta' },
+          { q: '300 →',       answer: 'trescientos' },
+          { q: '1,000,000 →', answer: 'un millón', alt: ['un millon'] },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Days & Months',
+        items: [
+          { q: 'Thursday in Spanish →',        answer: 'jueves' },
+          { q: 'The month after agosto →',     answer: 'septiembre' },
+          { q: 'How do you say "last week"? →',answer: 'la semana pasada' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part C — Write the date',
+        items: [
+          { q: 'In Spanish: "Today is Monday, June 8" →', answer: 'hoy es lunes 8 de junio', alt: ['hoy es lunes, 8 de junio'] },
+          { q: 'In Spanish: "I was born on July 15, 1986" →', answer: 'yo nací el 15 de julio de 1986', alt: ['naci el 15 de julio de 1986'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 11, title: 'Question Words', icon: '❓', color: '#16a085', time: 4,
+    subtitle: 'Por qué · cuándo · quién · dónde · qué · cuál · cómo · cuántos',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Choose the correct question word',
+        items: [
+          { q: '"________ eres?" (asking for origin)',              answer: '¿de dónde', alt: ['de donde', 'dónde'] },
+          { q: '"________ naciste?" (asking when)',                 answer: '¿cuándo', alt: ['cuándo','cuando'] },
+          { q: '"________ hijos tienes?" (asking quantity)',        answer: '¿cuántos', alt: ['cuántos','cuantos'] },
+          { q: '"________ está haciendo tu esposo?" (what)',        answer: '¿qué', alt: ['qué','que'] },
+          { q: '"________ es tu nacionalidad?" (which/what)',       answer: '¿cuál', alt: ['cuál','cual'] },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Write the question in Spanish',
+        items: [
+          { q: 'Ask someone where they are from →',              answer: '¿de dónde eres?', alt: ['de donde eres'] },
+          { q: 'Ask how many hours someone sleeps →',            answer: '¿cuántas horas duermes?', alt: ['cuantas horas duermes'] },
+          { q: 'Ask how someone\'s week was →',                  answer: '¿cómo estuvo tu semana?', alt: ['como estuvo tu semana'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 12, title: 'Family Vocabulary', icon: '👨‍👩‍👧‍👦', color: '#c0392b', time: 3,
+    subtitle: 'Family members and relationships',
+    sections: [
+      {
+        type: 'fill',
+        label: 'Part A — Translate to Spanish',
+        items: [
+          { q: 'mother-in-law →', answer: 'suegra' },
+          { q: 'siblings →',      answer: 'hermanos' },
+          { q: 'grandchildren →', answer: 'nietos' },
+          { q: 'nephew →',        answer: 'sobrino' },
+          { q: 'parents →',       answer: 'padres' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Answer about yourself (write in Spanish)',
+        items: [
+          { q: '¿Cuántos hijos tienes? →',         answer: 'tengo dos hijos', alt: ['dos hijos','tengo dos'] },
+          { q: '¿Cuántos años tiene tu esposo? →', answer: 'mi esposo tiene 54 años', alt: ['tiene 54 años','cincuenta y cuatro'] },
+          { q: '¿Tienes hermanos? →',              answer: 'no tengo hermanos', alt: ['sí, tengo hermanos','sí, tengo una media hermana'] },
+        ]
+      }
+    ]
+  },
+  {
+    id: 13, title: 'Conversational Phrases', icon: '💬', color: '#2980b9', time: 4,
+    subtitle: 'Small talk, reactions & everyday exchanges',
+    sections: [
+      {
+        type: 'match',
+        label: 'Part A — Match the phrase to its meaning',
+        items: [
+          { q: '¿Cómo estuvo tu día?',         options: ['My pleasure','I had a crazy day','How was your day?','Actually…','I see / Got it.'], answer: 'How was your day?' },
+          { q: 'Con gusto.',                    options: ['My pleasure','I had a crazy day','How was your day?','Actually…','I see / Got it.'], answer: 'My pleasure' },
+          { q: 'He tenido un día de locos.',    options: ['My pleasure','I had a crazy day','How was your day?','Actually…','I see / Got it.'], answer: 'I had a crazy day' },
+          { q: 'De hecho…',                    options: ['My pleasure','I had a crazy day','How was your day?','Actually…','I see / Got it.'], answer: 'Actually…' },
+          { q: 'Ya veo.',                       options: ['My pleasure','I had a crazy day','How was your day?','Actually…','I see / Got it.'], answer: 'I see / Got it.' },
+        ]
+      },
+      {
+        type: 'fill',
+        label: 'Part B — Respond in Spanish',
+        items: [
+          { q: 'Someone says: ¿Cómo estuvo tu semana? →', answer: 'estuvo bien', alt: ['estuvo muy bien','estuvo pesada','estuvo de locos'] },
+          { q: 'You want to say "I\'ll check" →',          answer: 'déjame revisar', alt: ['dejame revisar'] },
+          { q: 'Express "actually, very interesting" →',   answer: 'de hecho, es muy interesante', alt: ['de hecho es muy interesante'] },
+          { q: '¿Tienes hijos? →',                        answer: 'sí, tengo dos hijos', alt: ['tengo dos hijos','sí, tengo dos'] },
+        ]
+      }
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════
+let scores = JSON.parse(localStorage.getItem('sp_scores') || '{}');
+let currentTest = null;
+let timerInterval = null;
+let secondsLeft = 0;
+
+// ══════════════════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════════════════
+function setActiveTab(tabId) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const el = document.getElementById(tabId);
+  if (el) el.classList.add('active');
+}
+
+function showLessons() {
+  clearInterval(timerInterval);
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('test-view').style.display = 'none';
+  document.getElementById('lessons-view').style.display = 'block';
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('main-nav').style.display = 'flex';
+  setActiveTab('tab-lessons');
+}
+
+function toggleLesson(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// ══════════════════════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════════════════════
+function showHome() {
+  clearInterval(timerInterval);
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('test-view').style.display = 'none';
+  document.getElementById('lessons-view').style.display = 'none';
+  document.getElementById('back-btn').style.display = 'none';
+  document.getElementById('main-nav').style.display = 'flex';
+  setActiveTab('tab-tests');
+  renderCards();
+}
+
+function renderCards() {
+  const grid = document.getElementById('card-grid');
+  grid.innerHTML = '';
+  const completed = Object.keys(scores).length;
+  document.getElementById('prog-label').textContent = `${completed} of ${TESTS.length} tests completed`;
+  document.getElementById('prog-fill').style.width = `${(completed / TESTS.length) * 100}%`;
+
+  TESTS.forEach(t => {
+    const s = scores[t.id];
+    const card = document.createElement('div');
+    card.className = 'test-card';
+    card.onclick = () => loadTest(t.id);
+
+    let badgeHtml = '';
+    if (s !== undefined) {
+      const pct = Math.round((s.got / s.total) * 100);
+      const bg = pct >= 80 ? '#27ae60' : pct >= 50 ? '#e67e22' : '#c0392b';
+      badgeHtml = `<span class="score-badge" style="background:${bg};color:white">${s.got}/${s.total} · ${pct}%</span>`;
+    }
+
+    card.innerHTML = `
+      <div class="color-bar" style="background:${t.color}"></div>
+      <div class="num">${t.id}</div>
+      <div class="icon">${t.icon}</div>
+      <h3>${t.title}</h3>
+      <div class="meta">⏱ ~${t.time} min · ${countQuestions(t)} questions</div>
+      ${badgeHtml}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function countQuestions(t) {
+  return t.sections.reduce((acc, s) => acc + s.items.length, 0);
+}
+
+// ══════════════════════════════════════════════════════════
+// LOAD TEST
+// ══════════════════════════════════════════════════════════
+function loadTest(id) {
+  currentTest = TESTS.find(t => t.id === id);
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('test-view').style.display = 'block';
+  document.getElementById('back-btn').style.display = 'inline-block';
+  document.getElementById('lessons-view').style.display = 'none';
+  document.getElementById('main-nav').style.display = 'none';
+  document.getElementById('tv-title').textContent = `${currentTest.icon} Micro-Test ${currentTest.id}: ${currentTest.title}`;
+  document.getElementById('tv-subtitle').textContent = currentTest.subtitle;
+  document.getElementById('score-panel').style.display = 'none';
+  document.getElementById('check-btn').style.display = 'inline-block';
+
+  renderTest();
+  startTimer(currentTest.time * 60);
+}
+
+function renderTest() {
+  const body = document.getElementById('tv-body');
+  body.innerHTML = '';
+
+  currentTest.sections.forEach((sec, si) => {
+    const label = document.createElement('div');
+    label.className = 'section-label';
+    label.textContent = sec.label;
+    body.appendChild(label);
+
+    sec.items.forEach((item, qi) => {
+      const id = `q_${si}_${qi}`;
+
+      if (sec.type === 'fill') {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.id = id;
+        div.innerHTML = `
+          <div class="q-text">${qi + 1}. ${item.q}</div>
+          <input type="text" placeholder="Your answer…" autocomplete="off" autocorrect="off" spellcheck="false">
+          <div class="answer-hint">✔ ${item.answer}</div>
+        `;
+        body.appendChild(div);
+      } else if (sec.type === 'match') {
+        const div = document.createElement('div');
+        div.className = 'match-row question';
+        div.id = id;
+        const opts = ['— select —', ...item.options];
+        const optHtml = opts.map(o => `<option value="${o}">${o}</option>`).join('');
+        div.innerHTML = `
+          <div class="q-text">${qi + 1}. ${item.q}</div>
+          <select><option value="">— select —</option>${item.options.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>
+          <div class="answer-hint">✔ ${item.answer}</div>
+        `;
+        body.appendChild(div);
+      }
+    });
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════════════════════
+function startTimer(seconds) {
+  clearInterval(timerInterval);
+  secondsLeft = seconds;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      checkAnswers();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timer');
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  el.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+  el.className = 'timer-box' + (secondsLeft <= 60 ? ' warning' : '');
+}
+
+// ══════════════════════════════════════════════════════════
+// CHECK ANSWERS
+// ══════════════════════════════════════════════════════════
+function normalise(str) {
+  return str.trim().toLowerCase()
+    .replace(/[áà]/g,'a').replace(/[éè]/g,'e').replace(/[íì]/g,'i')
+    .replace(/[óò]/g,'o').replace(/[úù]/g,'u').replace(/ñ/g,'n')
+    .replace(/[¿¡]/g,'').replace(/\s+/g,' ');
+}
+
+function isCorrect(userVal, item) {
+  const n = normalise(userVal);
+  if (n === normalise(item.answer)) return true;
+  if (item.alt) return item.alt.some(a => n === normalise(a));
+  return false;
+}
+
+function checkAnswers() {
+  clearInterval(timerInterval);
+  document.getElementById('check-btn').style.display = 'none';
+
+  let got = 0, total = 0;
+
+  currentTest.sections.forEach((sec, si) => {
+    sec.items.forEach((item, qi) => {
+      total++;
+      const id = `q_${si}_${qi}`;
+      const div = document.getElementById(id);
+      div.classList.add('revealed');
+
+      if (sec.type === 'fill') {
+        const inp = div.querySelector('input');
+        const correct = isCorrect(inp.value, item);
+        inp.classList.add(correct ? 'correct' : 'wrong');
+        inp.disabled = true;
+        if (correct) got++;
+      } else if (sec.type === 'match') {
+        const sel = div.querySelector('select');
+        const correct = normalise(sel.value) === normalise(item.answer);
+        sel.classList.add(correct ? 'correct' : 'wrong');
+        sel.disabled = true;
+        if (correct) got++;
+      }
+    });
+  });
+
+  scores[currentTest.id] = { got, total };
+  localStorage.setItem('sp_scores', JSON.stringify(scores));
+
+  const pct = Math.round((got / total) * 100);
+  const panel = document.getElementById('score-panel');
+  panel.style.display = 'block';
+  document.getElementById('sp-score').textContent = `${pct}%`;
+  document.getElementById('sp-score').style.color = pct >= 80 ? '#27ae60' : pct >= 50 ? '#e67e22' : '#c0392b';
+
+  const msgs = [
+    [90, '¡Excelente! You\'re nailing it! 🌟'],
+    [70, '¡Muy bien! Solid work, keep it up! 👍'],
+    [50, 'Getting there — review the reds and retry! 💪'],
+    [0,  'Don\'t worry — check the answers and try again! 📚'],
+  ];
+  document.getElementById('sp-msg').textContent = msgs.find(([min]) => pct >= min)[1];
+  document.getElementById('sp-detail').textContent = `${got} correct out of ${total} questions`;
+
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ══════════════════════════════════════════════════════════
+// RESET
+// ══════════════════════════════════════════════════════════
+function resetTest() {
+  renderTest();
+  document.getElementById('score-panel').style.display = 'none';
+  document.getElementById('check-btn').style.display = 'inline-block';
+  startTimer(currentTest.time * 60);
+}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+showHome();
+</script>
+</body>
+</html>
